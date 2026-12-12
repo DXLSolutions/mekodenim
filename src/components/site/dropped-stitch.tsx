@@ -67,7 +67,7 @@ function Figure404() {
   const box = useRef<HTMLDivElement>(null);
   // The loose end leans toward the pointer: -1 (left of it) to 1 (right of it).
   const lean = useSpring(0, { stiffness: 60, damping: 8 });
-  const tilt = useTransform(lean, [-1, 1], [26, -26]);
+  const tilt = useTransform(lean, [-1, 1], [12, -12]);
 
   // Each part of the thread is sewn in turn.
   const sew = (delay: number, duration: number) =>
@@ -138,18 +138,18 @@ function Figure404() {
         <motion.path d="M 252 186 C 318 172, 362 118, 420 150" {...thread} {...sew(1.35, 0.35)} />
         <motion.path d="M 420 150 L 480 210" {...thread} {...sew(1.7, 0.18)} />
         <motion.path d="M 480 150 L 420 210" {...thread} {...sew(1.88, 0.18)} />
-        <motion.path d="M 590 194 C 660 178, 740 204, 846 176" {...thread} {...sew(2.35, 0.5)} />
+        <motion.path d="M 590 194 C 652 192, 700 234, 760 234 L 826 236" {...thread} {...sew(2.35, 0.5)} />
 
-        {/* The snapped end: drops, settles into a slow sway, and leans toward the pointer */}
-        <motion.g style={{ transformBox: "view-box", transformOrigin: "846px 176px", rotate: tilt }}>
+        {/* The snapped end lies along the 4's crossbar and falls off its edge: it hangs from there, sways a little, and leans toward the pointer */}
+        <motion.g style={{ transformBox: "view-box", transformOrigin: "826px 238px", rotate: tilt }}>
           <motion.g
-            style={{ transformBox: "view-box", transformOrigin: "846px 176px" }}
-            initial={reduce ? false : { opacity: 0, rotate: -40 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, rotate: [-40, 18, -11, 7, -4, 3, -3] }}
+            style={{ transformBox: "view-box", transformOrigin: "826px 238px" }}
+            initial={reduce ? false : { opacity: 0, rotate: -55 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, rotate: [-55, 14, -8, 5, -3, 2, -2] }}
             transition={reduce ? undefined : { opacity: { delay: 2.85, duration: 0.15 }, rotate: { delay: 2.85, duration: 6, ease: "easeOut", repeat: Infinity, repeatType: "mirror" } }}
           >
-            <path d="M 846 176 C 868 222, 830 262, 852 318" {...thread} />
-            <path d="M 852 318 l -11 18 M 852 318 l 2 22 M 852 318 l 14 15" stroke={RED} strokeWidth="3" strokeLinecap="round" />
+            <path d="M 826 238 C 840 262, 828 300, 838 344" {...thread} />
+            <path d="M 838 344 l -11 16 M 838 344 l 2 20 M 838 344 l 13 13" stroke={RED} strokeWidth="3" strokeLinecap="round" />
           </motion.g>
         </motion.g>
 
