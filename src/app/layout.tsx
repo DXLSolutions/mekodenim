@@ -34,7 +34,15 @@ export const viewport: Viewport = { themeColor: "#022636" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={jost.variable}>
+    <html lang="en" className={jost.variable} suppressHydrationWarning>
+      <head>
+        {/* Marks that scripting runs, so reveal-on-scroll may hide content first; without it everything shows. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Without scripting: no intro curtain, and anything motion would have faded in is simply shown. */}
+        <noscript>
+          <style>{`.intro{display:none!important}[style*="opacity:0"]{opacity:1!important;transform:none!important}[style*="translateY(105%)"]{transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"

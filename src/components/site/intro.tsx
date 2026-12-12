@@ -93,7 +93,7 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
                   x2={4 + i * 7}
                   y1="0"
                   y2="100"
-                  stroke={i % 5 === 2 ? "#c0262d" : "#a9bccb"}
+                  stroke={i % 5 === 2 ? "var(--color-selvedge)" : "var(--color-chambray)"}
                   strokeOpacity={i % 5 === 2 ? 0.6 : 0.18}
                   strokeWidth="0.08"
                   initial={{ pathLength: 0 }}

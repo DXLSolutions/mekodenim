@@ -13,6 +13,7 @@
   --color-slate: #3f4d58;
   --color-line: #d5dde3;
   --color-success: #1e6b4b;
+  --color-whatsapp: #15803d;
 
   --font-sans: var(--font-jost), "Avenir Next", system-ui, sans-serif;
 
@@ -438,8 +439,8 @@
 .crumb {
   position: relative;
   border-radius: 999px;
-  padding: 0.25rem 0.6rem;
-  margin: -0.25rem -0.1rem;
+  padding: 0.6rem 0.6rem;
+  margin: -0.6rem -0.1rem;
   transition: background-color 0.3s, color 0.3s;
 }
 .crumb-sep { transition: transform 0.4s var(--ease-out-expo), opacity 0.3s; }
@@ -449,7 +450,7 @@
 }
 
 /* Footer / list links: a short selvedge tick slides in before the text */
-.tick-link { display: inline-flex; align-items: center; gap: 0; transition: gap 0.4s var(--ease-out-expo), color 0.3s; }
+.tick-link { display: inline-flex; align-items: center; gap: 0; min-height: 2.75rem; transition: gap 0.4s var(--ease-out-expo), color 0.3s; }
 .tick-link::before {
   content: "";
   width: 0;
@@ -615,3 +616,20 @@ html {
 /* Horizontal chip rows scroll by swipe without showing a bar */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Reveal on scroll ─────────────────────────────────────────────────────
+   Content is visible unless scripting runs (html.js); then it waits below
+   and rises once in view. Reduced motion shows it straight away. */
+html.js .reveal:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 32px));
+}
+.reveal {
+  transition:
+    opacity 0.8s var(--ease-out-expo) var(--reveal-delay, 0s),
+    transform 0.8s var(--ease-out-expo) var(--reveal-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal:not([data-shown]) { opacity: 1; transform: none; }
+  .reveal { transition: none; }
+}

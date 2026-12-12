@@ -129,7 +129,7 @@ export function CatalogBrowser({
             className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2"
             animate={{
               rotate: focused ? -12 : 0,
-              color: focused ? "#022636" : "#3f4d58",
+              color: focused ? "var(--color-ink)" : "var(--color-slate)",
             }}
             transition={{ type: "spring", stiffness: 300, damping: 18 }}
           >
@@ -177,6 +177,7 @@ export function CatalogBrowser({
         )}
       </p>
 
+      <h2 className="sr-only">Articles</h2>
       <div
         ref={gridRef}
         className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"

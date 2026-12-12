@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
 
 type Props = {
   children: React.ReactNode;
@@ -10,25 +12,36 @@ type Props = {
   as?: "div" | "li" | "section" | "article";
 };
 
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  y = 32,
-  as = "div",
-}: Props) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as];
+/**
+ * Rises into place the first time it scrolls into view. Visible by default: it only starts hidden
+ * once `html.js` is set, and reduced motion shows it at once (see .reveal in globals.css).
+ */
+export function Reveal({ children, className, delay = 0, y = 32, as = "div" }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.dataset.shown = "";
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -60px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const Tag = as as React.ElementType;
   return (
-    <Comp
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+    <Tag
+      ref={ref}
+      className={cn("reveal", className)}
+      style={{ "--reveal-y": `${y}px`, "--reveal-delay": `${delay}s` } as React.CSSProperties}
     >
       {children}
-    </Comp>
+    </Tag>
   );
 }
 

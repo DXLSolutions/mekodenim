@@ -80,8 +80,9 @@ export default function AboutPage() {
             <h2 className="title">Our timeline</h2>
           </Reveal>
           <ol className="relative mt-14 grid gap-10 md:grid-cols-3">
-            <div
-              className="selvedge-rule absolute left-0 right-0 top-[2.1rem] hidden rounded md:block"
+            {/* The rule runs through the year dots: year line (3rem) + gap (1.25rem) + half a dot (0.625rem) */}
+            <li
+              className="selvedge-rule absolute left-0 right-0 top-[calc(4.875rem-2px)] hidden rounded md:block"
               aria-hidden="true"
             />
             {TIMELINE.map((t, i) => (

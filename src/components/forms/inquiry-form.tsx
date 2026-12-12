@@ -246,7 +246,7 @@ export function InquiryForm() {
                     ))}
                   </dl>
                   <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-mist p-5">
-                    <input type="checkbox" name="consent" required defaultChecked={v.consent === "on"} className="mt-1 h-5 w-5 accent-[#022636]" />
+                    <input type="checkbox" name="consent" required defaultChecked={v.consent === "on"} className="mt-1 h-5 w-5 accent-ink" />
                     <span>I agree that Meko Denim Mills may store these details and contact me about this inquiry.</span>
                   </label>
                   {err.consent && <p className="field-error">{err.consent}</p>}
