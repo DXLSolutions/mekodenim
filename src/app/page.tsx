@@ -44,7 +44,7 @@ export default async function HomePage() {
   const featured = await getFeaturedProducts();
   return (
     <>
-      <Hero products={featured} />
+      <Hero />
 
       <section
         className="overflow-hidden border-b border-line bg-white py-10 text-[clamp(2.5rem,6vw,5.5rem)] font-light leading-tight tracking-tight"

@@ -1,7 +1,5 @@
-/* Hallmark · v2.0.0 · redesign: full (home hero only) · genre: modern-minimal · theme: brand (MDM ink, selvedge, cotton, Jost; project tokens kept, no scaffold) · hero: Counter · signature: the swatch card, picked cloth joins the request list */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: P, a sampling card is a quiet argument; kept it plain rather than add a claim the mill never made */
-/* Hallmark · dropped the swatch-book controls (fan, swipe, dots) and its /catalog/<range> tag link · the hero is recomposed as a swatch card; the three ranges are linked from the section below */
-/* Hallmark · waive 26b · the hero has no control that can be disabled; .btn:disabled is styled site-wide */
+/* Hallmark · v2.0.0 · redesign: home hero only · genre: editorial · theme: brand (MDM ink, chambray, cotton, Jost; project tokens kept) · hero: Stage · signature: one indigo thread drawn across a denim macro, woven, then stitched; fibre to garment */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P/V, the thread is a drawn device over a real photo; kept to three strokes so the cloth stays the picture */
 @import "tailwindcss";
 
 @theme {

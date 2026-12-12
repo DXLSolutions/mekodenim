@@ -2,217 +2,258 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Check, Plus } from "lucide-react";
+import { Fragment } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { useIntro } from "@/components/site/intro";
-import { useRequestList } from "@/components/site/request-list";
-import type { Product } from "@/data/products";
+import { HERO_IMAGE } from "@/data/company";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const spring = { type: "spring", stiffness: 420, damping: 26 } as const;
+const PROCESS = [
+  "Spinning",
+  "Weaving",
+  "Dyeing",
+  "Stitching",
+  "Washing",
+] as const;
 
 /**
- * Home hero (Hallmark redesign, Counter posture). The visual is the job: a mill's swatch card.
- * Buyers pick the cloth they want to feel, each pick joins the request list, and the button
- * carries them to the inquiry.
+ * Home hero, "Indigo Engineering". Editorial type beside a macro of indigo twill. Across the cloth
+ * one thread is drawn, interlaces into a weave and leaves as a line of stitching: fibre to garment.
  */
-export function Hero({ products }: { products: Product[] }) {
+export function Hero() {
   const { ready } = useIntro();
   const reduce = useReducedMotion();
-  const { has, toggle, items } = useRequestList();
-  const swatches = products.slice(0, 6);
-  const picked = swatches.filter((p) => has(p.slug)).length;
+  const play = ready || !!reduce;
 
   const rise = (delay: number) =>
     reduce
       ? {}
       : {
-          initial: { y: 18 },
+          initial: { y: 22 },
           animate: ready ? { y: 0 } : undefined,
-          transition: { duration: 0.8, delay, ease },
+          transition: { duration: 0.9, delay, ease },
         };
 
   return (
     <section className="relative isolate overflow-x-clip bg-cotton text-ink">
-      <div className="shell grid min-h-svh items-center gap-12 pb-16 pt-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:pb-14 lg:pt-36">
-        <div className="min-w-0">
-          <motion.h1
-            className="text-[clamp(3.1rem,6.6vw,6.25rem)] font-light leading-[0.95] tracking-[-0.045em] [overflow-wrap:break-word]"
-            {...rise(0.05)}
-          >
-            Feel the cloth first.
-          </motion.h1>
-          <motion.p
-            className="mt-6 max-w-[34ch] text-xl leading-relaxed text-slate"
-            {...rise(0.15)}
-          >
-            Pick swatches from the card and request them with your quote.
-          </motion.p>
+      <div className="shell flex min-h-svh flex-col justify-center pb-10 pt-28 sm:pt-32 lg:pb-12">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+          <div className="min-w-0">
+            <motion.h1
+              className="text-[clamp(3rem,6.2vw,6.4rem)] font-light leading-[0.98] tracking-[-0.045em] [overflow-wrap:break-word] [text-wrap:balance]"
+              {...rise(0.05)}
+            >
+              Denim and knitwear, made in Karachi.
+            </motion.h1>
+            <motion.p
+              className="mt-7 max-w-[40ch] text-lg leading-relaxed text-slate sm:text-xl"
+              {...rise(0.15)}
+            >
+              An integrated manufacturer in the Mekotex Group, a textile group
+              established in 1979.
+            </motion.p>
+            <motion.div className="mt-10 flex flex-wrap gap-3" {...rise(0.25)}>
+              <Link href="/catalog" className="btn btn-ink group">
+                Explore the Catalog
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link href="/inquiry" className="btn btn-ghost text-ink">
+                Request a Sample
+              </Link>
+            </motion.div>
+          </div>
 
-          <motion.div
-            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4"
-            {...rise(0.25)}
+          <motion.figure
+            className="relative min-w-0"
+            initial={
+              reduce ? false : { clipPath: "inset(8% 8% 8% 8% round 28px)" }
+            }
+            animate={
+              play ? { clipPath: "inset(0% 0% 0% 0% round 28px)" } : undefined
+            }
+            transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
           >
-            <Link href="/inquiry" className="btn btn-ink min-w-56">
-              {picked > 0 ? (
-                <>
-                  Request swatches
-                  <span className="rounded-full bg-white px-2 py-0.5 text-sm tabular-nums text-ink">
-                    {picked}
-                  </span>
-                </>
-              ) : (
-                "Request a sample"
-              )}
-            </Link>
-            <Link href="/catalog" className="link-u font-medium">
-              Explore the catalog
-            </Link>
-          </motion.div>
-
-          <a
-            href="#pathways"
-            className="group mt-14 hidden items-center gap-3 text-slate hover:text-ink lg:inline-flex"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white transition-colors duration-300 group-hover:border-ink motion-reduce:transition-none">
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
-            </span>
-            Three ranges, one mill
-          </a>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-ink lg:aspect-auto lg:h-[min(66vh,640px)]">
+              <motion.div
+                className="absolute inset-0"
+                initial={reduce ? false : { scale: 1.12 }}
+                animate={play ? { scale: 1 } : undefined}
+                transition={{ duration: 2.2, ease }}
+              >
+                <Image
+                  src={HERO_IMAGE}
+                  alt="Macro of indigo denim twill showing the diagonal weave"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-ink/25" aria-hidden="true" />
+              <ThreadJourney play={play} reduce={!!reduce} />
+            </div>
+          </motion.figure>
         </div>
 
-        <motion.div
-          className="min-w-0"
-          initial={reduce ? false : { y: 40, rotate: 0 }}
-          animate={ready ? { y: 0, rotate: reduce ? 0 : -1.5 } : undefined}
-          transition={{ duration: 1.1, delay: 0.2, ease }}
-        >
-          <SwatchCard
-            swatches={swatches}
-            has={has}
-            toggle={toggle}
-            total={items.length}
-          />
-        </motion.div>
+        <ProcessLine play={play} reduce={!!reduce} />
       </div>
     </section>
   );
 }
 
-function SwatchCard({
-  swatches,
-  has,
-  toggle,
-  total,
-}: {
-  swatches: Product[];
-  has: (slug: string) => boolean;
-  toggle: ReturnType<typeof useRequestList>["toggle"];
-  total: number;
-}) {
+/** One thread: drawn in from the edge, interlaced into a weave, then out as a running stitch. */
+function ThreadJourney({ play, reduce }: { play: boolean; reduce: boolean }) {
+  const draw = (delay: number, duration: number) =>
+    reduce
+      ? { initial: false as const, animate: { pathLength: 1, opacity: 1 } }
+      : {
+          initial: { pathLength: 0, opacity: 0 },
+          animate: play ? { pathLength: 1, opacity: 1 } : undefined,
+          transition: {
+            pathLength: { duration, delay, ease: "easeInOut" as const },
+            opacity: { duration: 0.2, delay },
+          },
+        };
+
+  // The weave sits in a 120-unit square; warp runs down, weft across, alternating over and under.
+  const ox = 240;
+  const oy = 330;
+  const cells = [0, 1, 2, 3, 4, 5];
+  const step = 20;
+
   return (
-    <div className="relative mx-auto max-w-[640px] lg:max-w-[500px] rounded-[28px] bg-white p-5 shadow-[0_40px_70px_-40px_var(--color-ink),0_2px_0_var(--color-line)] sm:p-7">
-      {/* The card's header, as printed on a mill's sample card, with its punched hanging hole */}
-      <div className="flex items-start justify-between gap-4 border-b border-dashed border-line pb-5">
-        <div>
-          <p className="text-2xl font-medium tracking-tight">
-            Meko Denim Mills
-          </p>
-          <p className="mt-1 text-slate">Swatch card, Karachi</p>
-        </div>
-        <span
-          className="mt-1 h-5 w-5 shrink-0 rounded-full bg-cotton shadow-[inset_0_2px_3px_var(--color-line)]"
-          aria-hidden="true"
+    <svg
+      viewBox="0 0 600 750"
+      preserveAspectRatio="xMidYMid slice"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      aria-hidden="true"
+    >
+      {/* 1. Fibre: a single loose thread drifting in */}
+      <motion.path
+        d="M -10 520 C 60 470, 110 560, 170 470 S 220 380, 240 340"
+        fill="none"
+        stroke="var(--color-chambray)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        {...draw(0.6, 1.4)}
+      />
+
+      {/* 2. Weave: weft picks run across; each warp end shows over every other pick */}
+      <g>
+        {cells.map((i) => (
+          <motion.line
+            key={`warp-${i}`}
+            x1={ox + 10 + i * step}
+            y1={oy}
+            x2={ox + 10 + i * step}
+            y2={oy + 120}
+            stroke="var(--color-chambray)"
+            strokeWidth="6"
+            {...draw(1.9 + i * 0.06, 0.5)}
+          />
+        ))}
+        {cells.map((j) => (
+          <motion.line
+            key={`weft-${j}`}
+            x1={ox}
+            y1={oy + 10 + j * step}
+            x2={ox + 120}
+            y2={oy + 10 + j * step}
+            stroke="white"
+            strokeWidth="6"
+            {...draw(2.4 + j * 0.08, 0.45)}
+          />
+        ))}
+        {cells.flatMap((i) =>
+          cells
+            .filter((j) => (i + j) % 2 === 0)
+            .map((j) => (
+              <motion.rect
+                key={`over-${i}-${j}`}
+                x={ox + 7 + i * step}
+                y={oy + 3 + j * step}
+                width="6"
+                height="14"
+                fill="var(--color-chambray)"
+                initial={reduce ? false : { opacity: 0 }}
+                animate={play ? { opacity: 1 } : undefined}
+                transition={{ duration: 0.3, delay: 2.95 + (i + j) * 0.02 }}
+              />
+            )),
+        )}
+      </g>
+
+      {/* 3. Garment: the thread leaves the cloth as a running stitch */}
+      <motion.g
+        initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+        animate={play ? { clipPath: "inset(0 0% 0 0)" } : undefined}
+        transition={{ duration: 1.3, delay: 3.1, ease: "easeInOut" }}
+      >
+        <path
+          d="M 360 390 C 420 390, 450 300, 520 260 S 600 200, 620 190"
+          fill="none"
+          stroke="white"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="10 9"
+        />
+      </motion.g>
+      <motion.circle
+        cx="360"
+        cy="390"
+        r="4"
+        fill="var(--color-selvedge)"
+        initial={reduce ? false : { scale: 0 }}
+        animate={play ? { scale: 1 } : undefined}
+        transition={{
+          delay: 3.05,
+          type: "spring",
+          stiffness: 400,
+          damping: 18,
+        }}
+      />
+    </svg>
+  );
+}
+
+/** Spinning to washing, as one thin line the thread runs along. */
+function ProcessLine({ play, reduce }: { play: boolean; reduce: boolean }) {
+  return (
+    <div className="mt-12 lg:mt-14">
+      <div className="relative h-px bg-line" aria-hidden="true">
+        <motion.span
+          className="absolute inset-y-0 left-0 w-full origin-left bg-ink"
+          initial={reduce ? false : { scaleX: 0 }}
+          animate={play ? { scaleX: 1 } : undefined}
+          transition={{ duration: 2.6, delay: 0.8, ease }}
         />
       </div>
-
-      <ul
-        className="mt-5 grid grid-cols-3 gap-3 sm:gap-4"
-        aria-label="Swatches"
+      <ol
+        className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-slate sm:justify-between sm:gap-x-4"
+        aria-label="From fibre to finished garment"
       >
-        {swatches.map((p, i) => {
-          const on = has(p.slug);
-          return (
-            <li key={p.slug} className="min-w-0">
-              <button
-                type="button"
-                aria-pressed={on}
-                aria-label={`${on ? "Remove" : "Add"} ${p.name} ${on ? "from" : "to"} your request`}
-                onClick={() =>
-                  toggle({
-                    slug: p.slug,
-                    name: p.name,
-                    code: p.code,
-                    kind: "product",
-                    image: p.image,
-                  })
-                }
-                className="group block w-full rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-selvedge focus-visible:ring-offset-4"
-              >
-                <span
-                  className={`relative block aspect-square overflow-hidden rounded-2xl bg-mist outline outline-2 outline-offset-2 transition-[outline-color,transform] duration-300 group-hover:-translate-y-1 group-active:scale-[0.97] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 ${on ? "outline-ink" : "outline-transparent"}`}
-                >
-                  <Image
-                    src={p.image}
-                    alt={p.alt}
-                    fill
-                    priority={i < 3}
-                    sizes="(min-width: 1024px) 190px, 30vw"
-                    className="object-cover"
-                  />
-                  {/* Pinking-shear edge: the zigzag a cut swatch carries */}
-                  <span
-                    className="absolute inset-x-0 bottom-0 h-2 bg-white [mask:conic-gradient(from_-45deg_at_bottom,transparent_0_90deg,black_0)_50%/10px_100%]"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-300 motion-reduce:transition-none ${on ? "bg-ink text-white" : "bg-white text-ink"}`}
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.span
-                        key={on ? "on" : "off"}
-                        initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
-                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                        exit={{ scale: 0.4, rotate: 90, opacity: 0 }}
-                        transition={spring}
-                      >
-                        {on ? (
-                          <Check className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <Plus className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
-                </span>
-                <span className="mt-2.5 line-clamp-2 block text-sm font-medium leading-snug">
-                  {p.name}
-                </span>
-                <span className="block text-sm tabular-nums text-slate">
-                  {p.code}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="mt-5 flex items-center justify-between gap-4 border-t border-dashed border-line pt-4 text-slate">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={total}
-            initial={{ y: 8, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -8, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            {total === 0 ? "Nothing picked yet" : `${total} in your request`}
-          </motion.p>
-        </AnimatePresence>
-        <Link href="/catalog" className="link-u text-ink">
-          More cloth
-        </Link>
-      </div>
+        {PROCESS.map((name, i) => (
+          <Fragment key={name}>
+            <motion.li
+              className="text-base text-ink sm:text-lg"
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={play ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.6, delay: 1 + i * 0.35, ease }}
+            >
+              {name}
+            </motion.li>
+            {i < PROCESS.length - 1 && (
+              <li aria-hidden="true" className="text-chambray">
+                <ChevronRight className="h-4 w-4" />
+              </li>
+            )}
+          </Fragment>
+        ))}
+      </ol>
     </div>
   );
 }
