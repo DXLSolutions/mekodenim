@@ -94,6 +94,18 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
   const drag = useRef<Pt | null>(null);
   const [near, setNear] = useState(false);
   const [spin, setSpin] = useState(0);
+  const [grabbed, setGrabbed] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const onScreen = useRef(true);
+
+  // No physics while the figure is scrolled away or the tab is hidden.
+  useEffect(() => {
+    const el = svg.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => (onScreen.current = e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // The rope: Verlet integration with distance constraints, written straight to the DOM each frame.
   useEffect(() => {
@@ -134,6 +146,8 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
     };
     let raf = 0;
     const step = () => {
+      raf = requestAnimationFrame(step);
+      if (!onScreen.current || document.hidden) return;
       const p = pts.current;
       const q = prev.current;
       const pinnedEnd = mended || drag.current !== null;
@@ -170,7 +184,6 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
       }
       pin();
       draw();
-      raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
@@ -183,9 +196,13 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
     return { x: pt.x, y: pt.y };
   };
   const distToEye = (p: Pt) => Math.hypot(p.x - EYE.x, p.y - EYE.y);
-  const mend = () => {
+  const release = () => {
     drag.current = null;
+    setGrabbed(false);
     setNear(false);
+  };
+  const mend = () => {
+    release();
     setSpin((s) => s + 360);
     onMend(true);
   };
@@ -195,19 +212,31 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
     reduce ? {} : { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration, delay, ease: "easeInOut" as const } };
 
   return (
-    <div className="w-full max-w-[44rem] select-none">
+    <div className="w-full max-w-176 select-none">
       <p className="sr-only">Error 404</p>
-      <p className="sr-only">Tip: drag the loose end of the thread into the needle's eye.</p>
-      <svg ref={svg} viewBox="0 0 960 380" className="h-auto w-full touch-none overflow-visible" aria-hidden="true">
+      <p className="sr-only" aria-live="polite">
+        {mended ? "Stitch mended." : ""}
+      </p>
+      <svg ref={svg} viewBox="0 0 960 380" className="h-auto w-full overflow-visible" aria-hidden="true">
         <defs>
           <radialGradient id="btn-face" cx="40%" cy="35%" r="75%">
             <stop offset="0%" stopColor="white" />
             <stop offset="100%" stopColor="var(--color-cotton)" />
           </radialGradient>
+          <linearGradient id="needle-steel" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="var(--color-chambray)" />
+            <stop offset="45%" stopColor="white" />
+            <stop offset="100%" stopColor="var(--color-slate)" />
+          </linearGradient>
         </defs>
 
         {/* Behind: under the first 4, and out from under the button */}
         <motion.path d="M -70 206 C 40 176, 140 214, 252 186" {...thread} {...sew(0.7, 0.7)} />
+        {/* The knot the thread starts from */}
+        <motion.g initial={reduce ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6, type: "spring", stiffness: 400, damping: 14 }} style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+          <circle cx="-70" cy="206" r="11" fill={RED} />
+          <path d="M -76 201 q 6 8 12 0" fill="none" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />
+        </motion.g>
         <motion.path d="M 480 210 C 520 232, 560 204, 600 192" {...thread} {...sew(2.05, 0.3)} />
 
         <motion.g
@@ -250,8 +279,37 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
 
         {/* The needle, with the eye the loose end can be threaded through */}
         <motion.g initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.5 }}>
-          <path d={`M ${EYE.x} ${EYE.y - 46} L ${EYE.x} ${EYE.y + 70}`} stroke="var(--color-chambray)" strokeWidth="5" strokeLinecap="round" />
-          <ellipse cx={EYE.x} cy={EYE.y} rx="4.5" ry="11" fill="var(--color-ink)" stroke="var(--color-chambray)" strokeWidth="2" />
+          <g transform={`rotate(8 ${EYE.x} ${EYE.y})`}>
+            <path
+              d={`M ${EYE.x - 5.5} ${EYE.y - 6} Q ${EYE.x - 5.5} ${EYE.y - 18} ${EYE.x} ${EYE.y - 18} Q ${EYE.x + 5.5} ${EYE.y - 18} ${EYE.x + 5.5} ${EYE.y - 6} L ${EYE.x + 3.6} ${EYE.y + 92} L ${EYE.x} ${EYE.y + 136} L ${EYE.x - 3.6} ${EYE.y + 92} Z`}
+              fill="url(#needle-steel)"
+            />
+            <ellipse cx={EYE.x} cy={EYE.y} rx="2.2" ry="9" fill="var(--color-ink)" />
+          </g>
+          {/* Threaded: the end passes through the eye and falls on the far side */}
+          {mended && (
+            <motion.path
+              d={`M ${EYE.x} ${EYE.y} C ${EYE.x + 16} ${EYE.y + 4}, ${EYE.x + 22} ${EYE.y + 28}, ${EYE.x + 14} ${EYE.y + 54}`}
+              {...thread}
+              initial={reduce ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+            />
+          )}
+          {mended && !reduce && (
+            <motion.circle
+              cx={EYE.x}
+              cy={EYE.y}
+              r="14"
+              fill="none"
+              stroke="white"
+              strokeWidth="2"
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
+              initial={{ scale: 0.6, opacity: 0.9 }}
+              animate={{ scale: 3.2, opacity: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+            />
+          )}
           {!mended && (
             <circle cx={EYE.x} cy={EYE.y} r={near ? 30 : 22} fill="none" stroke={near ? "white" : RED} strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="4 5" />
           )}
@@ -263,11 +321,13 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
           <g
             ref={tip}
             transform={`translate(${ANCHOR.x} ${ANCHOR.y + (SEGMENTS - 1) * LINK})`}
-            style={{ cursor: mended ? "default" : "grab", opacity: mended ? 0 : 1 }}
+            style={{ cursor: mended || reduce ? "default" : grabbed ? "grabbing" : "grab", opacity: mended ? 0 : 1, touchAction: "none" }}
             onPointerDown={(e) => {
               if (mended || reduce) return;
               e.currentTarget.setPointerCapture(e.pointerId);
               drag.current = toSvg(e.clientX, e.clientY);
+              setGrabbed(true);
+              setTouched(true);
             }}
             onPointerMove={(e) => {
               if (!drag.current) return;
@@ -278,11 +338,26 @@ function Figure404({ mended, onMend }: { mended: boolean; onMend: (v: boolean) =
             }}
             onPointerUp={() => {
               if (drag.current && distToEye(drag.current) < 58) mend();
-              drag.current = null;
-              setNear(false);
+              else release();
             }}
+            onPointerCancel={release}
           >
             <circle r="34" fill="transparent" />
+            {/* A quiet hint that the end can be picked up, until it has been */}
+            {!reduce && !touched && !mended && (
+              <motion.circle
+                r="20"
+                cy="8"
+                fill="none"
+                stroke="white"
+                strokeOpacity="0.45"
+                strokeWidth="1.5"
+                strokeDasharray="3 4"
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: [0.85, 1.15, 0.85], opacity: 1 }}
+                transition={{ opacity: { delay: 3.2, duration: 0.4 }, scale: { delay: 3.2, duration: 1.8, repeat: Infinity, ease: "easeInOut" } }}
+              />
+            )}
             <path d="M 0 0 l -11 16 M 0 0 l 2 20 M 0 0 l 13 13" stroke={RED} strokeWidth="3" strokeLinecap="round" />
           </g>
         </motion.g>
