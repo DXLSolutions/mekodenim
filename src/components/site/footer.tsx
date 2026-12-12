@@ -62,7 +62,7 @@ export function Footer() {
         <FooterWordmark />
       </div>
       <div className="border-t border-white/10">
-        <div className="shell flex flex-col justify-between gap-3 py-6 text-sm text-chambray sm:flex-row">
+        <div className="shell flex flex-col justify-between gap-3 pb-28 pt-6 text-sm text-chambray sm:flex-row sm:pb-6 sm:pr-28">
           <p>© 2026 {COMPANY.legalName}</p>
           <p>Imagery is illustrative. Specifications are confirmed on inquiry.</p>
         </div>

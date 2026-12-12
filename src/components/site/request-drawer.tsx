@@ -25,7 +25,12 @@ export function RequestDrawer() {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Request list">
+        <div
+          className="fixed inset-0 z-60"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Request list"
+        >
           <motion.button
             type="button"
             aria-label="Close request list"
@@ -45,23 +50,40 @@ export function RequestDrawer() {
           >
             <div className="flex items-center justify-between border-b border-line p-6">
               <div>
-                <h2 className="text-2xl font-normal tracking-tight">Your request list</h2>
-                <p className="text-sm text-slate">{items.length} {items.length === 1 ? "item" : "items"} to quote or sample</p>
+                <h2 className="text-2xl font-normal tracking-tight">
+                  Your request list
+                </h2>
+                <p className="text-sm text-slate">
+                  {items.length} {items.length === 1 ? "item" : "items"} to
+                  quote or sample
+                </p>
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="flex h-11 w-11 items-center justify-center rounded-full bg-mist hover:bg-chambray/50" aria-label="Close">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-mist hover:bg-chambray/50"
+                aria-label="Close"
+              >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="scroll-thin flex-1 overflow-y-auto p-6">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mist">
                     <ClipboardList className="h-7 w-7" aria-hidden="true" />
                   </span>
                   <p className="mt-5 text-lg font-medium">Nothing added yet</p>
-                  <p className="mt-1 max-w-[30ch] text-slate">Add fabrics, garments or knitwear from the catalog, then request a quote for all of them at once.</p>
-                  <Link href="/catalog" onClick={() => setOpen(false)} className="btn btn-ink mt-6">
+                  <p className="mt-1 max-w-[30ch] text-slate">
+                    Add fabrics, garments or knitwear from the catalog, then
+                    request a quote for all of them at once.
+                  </p>
+                  <Link
+                    href="/catalog"
+                    onClick={() => setOpen(false)}
+                    className="btn btn-ink mt-6"
+                  >
                     Browse the catalog
                   </Link>
                 </div>
@@ -78,13 +100,31 @@ export function RequestDrawer() {
                         className="flex items-center gap-4 rounded-2xl border border-line p-3"
                       >
                         <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-mist">
-                          {item.image && <Image src={item.image} alt="" fill sizes="64px" className="object-cover" />}
+                          {item.image && (
+                            <Image
+                              src={item.image}
+                              alt=""
+                              fill
+                              sizes="64px"
+                              className="object-cover"
+                            />
+                          )}
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-medium">{item.name}</p>
-                          <p className="text-sm text-slate">{item.code ?? (item.kind === "category" ? "Whole category" : "")}</p>
+                          <p className="text-sm text-slate">
+                            {item.code ??
+                              (item.kind === "category"
+                                ? "Whole category"
+                                : "")}
+                          </p>
                         </div>
-                        <button type="button" onClick={() => remove(item.slug)} className="flex h-10 w-10 items-center justify-center rounded-full text-slate hover:bg-mist hover:text-selvedge" aria-label={`Remove ${item.name}`}>
+                        <button
+                          type="button"
+                          onClick={() => remove(item.slug)}
+                          className="flex h-10 w-10 items-center justify-center rounded-full text-slate hover:bg-mist hover:text-selvedge"
+                          aria-label={`Remove ${item.name}`}
+                        >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </motion.li>
@@ -96,10 +136,19 @@ export function RequestDrawer() {
 
             {items.length > 0 && (
               <div className="border-t border-line p-6">
-                <Link href="/inquiry" onClick={() => setOpen(false)} className="btn btn-red w-full">
-                  Request a quote for {items.length} {items.length === 1 ? "item" : "items"}
+                <Link
+                  href="/inquiry"
+                  onClick={() => setOpen(false)}
+                  className="btn btn-red w-full"
+                >
+                  Request a quote for {items.length}{" "}
+                  {items.length === 1 ? "item" : "items"}
                 </Link>
-                <button type="button" onClick={clear} className="mt-3 w-full py-2 text-sm text-slate hover:text-ink">
+                <button
+                  type="button"
+                  onClick={clear}
+                  className="mt-3 w-full py-2 text-sm text-slate hover:text-ink"
+                >
                   Clear list
                 </button>
               </div>

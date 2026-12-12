@@ -577,3 +577,32 @@ html[data-bar] .fab-stack { transform: translateY(-4.75rem); }
     filter: drop-shadow(0 0.08em 0.12em rgb(192 38 45 / 0.35));
   }
 }
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────
+   Slim denim thumb on a cotton track; turns selvedge red while dragged. */
+html {
+  scrollbar-color: var(--color-ink-2) var(--color-cotton);
+}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--color-cotton); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-2);
+    border: 3px solid var(--color-cotton);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-indigo); }
+  ::-webkit-scrollbar-thumb:active { background: var(--color-selvedge); }
+}
+/* Inner panels (drawer, mobile menu) get a thinner, quieter bar */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(2 38 54 / 0.35) transparent;
+}
+.scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+/* Horizontal chip rows scroll by swipe without showing a bar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

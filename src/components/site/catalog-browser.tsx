@@ -70,7 +70,7 @@ export function CatalogBrowser({
     <div>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div
-          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none lg:flex-wrap"
+          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 no-scrollbar lg:flex-wrap"
           role="tablist"
           aria-label="Filter by category"
         >
