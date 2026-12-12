@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageCircle, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { ProductCard } from "@/components/site/product-card";
 import { AddToRequest } from "@/components/site/add-to-request";
+import { ProductGallery } from "@/components/site/product-gallery";
+import { SpecTable } from "@/components/site/spec-table";
+import { StickyProductBar } from "@/components/site/sticky-product-bar";
 import { Reveal } from "@/components/motion/reveal";
 import { COMPANY } from "@/data/company";
 import { PRODUCTS, getProduct, getProductsByCategory } from "@/data/products";
@@ -38,10 +40,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section className="bg-white py-16 sm:py-24">
         <div className="shell grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-mist">
-              <Image src={product.image} alt={product.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-              <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-2 font-medium">{product.code}</span>
-            </div>
+            <ProductGallery src={product.image} alt={product.alt} code={product.code} />
             <p className="mt-3 text-sm text-slate">Illustrative image. Request a physical swatch to judge shade and hand.</p>
           </Reveal>
 
@@ -55,18 +54,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
             <Reveal delay={0.1} className="mt-10">
               <h2 className="text-2xl font-normal tracking-tight">Specification</h2>
-              <dl className="mt-5 overflow-hidden rounded-[24px] border border-line">
-                {product.specs.map((s, i) => (
-                  <div key={s.label} className={`row-hover grid grid-cols-[150px_1fr] gap-4 px-6 py-4 sm:grid-cols-[200px_1fr] ${i % 2 ? "bg-white" : "bg-cotton/60"}`}>
-                    <dt className="text-slate">{s.label}</dt>
-                    <dd className="font-medium tabular-nums">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <SpecTable specs={product.specs} />
               <p className="mt-3 text-sm text-slate">Sample values. Final specification is confirmed in writing at quotation.</p>
             </Reveal>
 
             <Reveal delay={0.15} className="mt-10 space-y-3">
+              <span id="product-cta" className="block" aria-hidden="true" />
               <AddToRequest size="lg" item={{ slug: product.slug, name: product.name, code: product.code, kind: "product", image: product.image }} />
               <div className="grid gap-3 sm:grid-cols-2">
                 <Link href="/inquiry" className="btn btn-red">Request a quote</Link>
@@ -81,6 +74,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
         </div>
       </section>
+
+      <StickyProductBar watchId="product-cta" item={{ slug: product.slug, name: product.name, code: product.code, kind: "product", image: product.image }} />
 
       {related.length > 0 && (
         <section className="bg-cotton py-16 sm:py-24">

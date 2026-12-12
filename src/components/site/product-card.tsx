@@ -19,12 +19,12 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
           className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] hover-fine:group-hover:scale-[1.07]"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-sm font-medium text-ink shadow-sm">{product.code}</span>
-        <span className="absolute right-4 top-4 flex h-11 w-11 scale-75 items-center justify-center rounded-full bg-ink text-white opacity-0 transition-all duration-500 hover-fine:group-hover:scale-100 hover-fine:group-hover:opacity-100" aria-hidden="true">
+        <span className="glass glass-sheen absolute left-4 top-4 rounded-full px-3 py-1.5 text-sm font-medium text-ink">{product.code}</span>
+        <span className="absolute right-4 top-4 flex h-11 w-11 scale-75 items-center justify-center glass-dark rounded-full bg-ink/70 text-white opacity-0 transition-all duration-500 hover-fine:group-hover:scale-100 hover-fine:group-hover:opacity-100" aria-hidden="true">
           <ArrowUpRight className="h-5 w-5" />
         </span>
         {/* Spec overlay: revealed on hover where a mouse is available */}
-        <span className="absolute inset-x-4 bottom-4 hidden translate-y-4 rounded-2xl bg-ink/90 p-4 text-sm text-white opacity-0 backdrop-blur transition-all duration-500 hover-fine:block hover-fine:group-hover:translate-y-0 hover-fine:group-hover:opacity-100">
+        <span className="absolute inset-x-4 bottom-4 hidden translate-y-4 glass-dark rounded-2xl bg-ink/65 p-4 text-sm text-white opacity-0 transition-all duration-500 hover-fine:block hover-fine:group-hover:translate-y-0 hover-fine:group-hover:opacity-100">
           {product.highlights.map((h) => (
             <span key={h.label} className="flex justify-between gap-4 py-0.5">
               <span className="text-chambray">{h.label}</span>

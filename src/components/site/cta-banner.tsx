@@ -2,6 +2,7 @@ import Link from "next/link";
 import { COMPANY } from "@/data/company";
 import { Reveal } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/motion/magnetic";
+import { Liquid } from "@/components/motion/liquid";
 
 export function CtaBanner({ title = "Tell us what you are developing.", text = "Share the article, quantity and timeline. Our team replies within one business day with next steps for sampling and pricing." }: { title?: string; text?: string }) {
   return (
@@ -9,6 +10,7 @@ export function CtaBanner({ title = "Tell us what you are developing.", text = "
       <div className="shell">
         <Reveal className="relative isolate overflow-hidden rounded-[32px] bg-selvedge px-6 py-12 text-white sm:rounded-[40px] sm:px-14 sm:py-20 lg:px-20">
           <div className="twill absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
+          <Liquid className="-z-10" />
           <div className="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
           <div className="grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
             <div>

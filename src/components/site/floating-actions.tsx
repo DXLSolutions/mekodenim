@@ -32,7 +32,7 @@ export function FloatingActions() {
   };
 
   return (
-    <div className="pointer-events-none fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">
+    <div className="fab-stack pointer-events-none fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">
       <AnimatePresence>
         {show && (
           <motion.button
@@ -41,7 +41,7 @@ export function FloatingActions() {
             initial={{ opacity: 0, y: 16, scale: 0.8 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.8 }}
-            className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink shadow-[0_10px_30px_-10px_rgb(2_38_54/0.5)] ring-1 ring-line transition-transform hover:-translate-y-1"
+            className="glass glass-sheen pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full text-ink transition-transform hover:-translate-y-1"
             aria-label="Back to top"
           >
             <ArrowUp className="h-5 w-5" aria-hidden="true" />

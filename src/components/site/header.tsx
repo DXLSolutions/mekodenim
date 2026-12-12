@@ -50,7 +50,7 @@ export function Header() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-500",
-          clear ? "bg-transparent text-white" : "bg-white/90 text-ink shadow-[0_1px_0_var(--color-line),0_12px_40px_-24px_rgb(2_38_54/0.35)] backdrop-blur-xl",
+          clear ? "bg-transparent text-white" : "glass text-ink",
         )}
         onMouseLeave={() => {
           setMega(false);

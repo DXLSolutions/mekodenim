@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { ChevronRight, Home } from "lucide-react";
 import { useIntro } from "./intro";
 import { WordRise } from "@/components/motion/reveal";
+import { Liquid } from "@/components/motion/liquid";
 
 type Crumb = { label: string; href?: string };
 
@@ -45,6 +46,7 @@ export function PageHero({
         <div className="grid-lines absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_75%_30%,black,transparent_70%)]" />
       )}
       <div className={image ? "absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30" : "twill absolute inset-0 -z-10"} />
+      <Liquid className="-z-10" />
 
       <div className="shell relative pb-16 pt-40 sm:pb-20 sm:pt-44 lg:pb-24 lg:pt-52">
         {crumbs && (
@@ -68,7 +70,7 @@ export function PageHero({
                   {c.href ? (
                     <Link href={c.href} className="crumb">{c.label}</Link>
                   ) : (
-                    <span className="max-w-[24ch] truncate rounded-full bg-white/12 px-3 py-1 text-white" aria-current="page">{c.label}</span>
+                    <span className="glass-dark max-w-[24ch] truncate rounded-full px-3 py-1 text-white" aria-current="page">{c.label}</span>
                   )}
                 </motion.li>
               ))}
