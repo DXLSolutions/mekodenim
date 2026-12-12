@@ -15,7 +15,7 @@ export function ProductCard({
     <article className="group flex h-full flex-col">
       <Link
         href={`/products/${product.slug}`}
-        className="relative block aspect-4/5 overflow-hidden rounded-[28px] bg-mist shadow-[0_0_0_0_rgb(2_38_54/0)] transition-[box-shadow,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover-fine:group-hover:-translate-y-1.5 hover-fine:group-hover:shadow-[0_30px_60px_-28px_rgb(2_38_54/0.55)]"
+        className="relative block aspect-4/5 overflow-hidden rounded-[28px] bg-mist shadow-[0_0_0_0_rgb(2_38_54/0)] transition-[box-shadow,transform] duration-500 ease-out-expo hover-fine:group-hover:-translate-y-1.5 hover-fine:group-hover:shadow-[0_30px_60px_-28px_rgb(2_38_54/0.55)]"
       >
         <Image
           src={product.image}
@@ -23,7 +23,7 @@ export function ProductCard({
           fill
           priority={priority}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-          className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] hover-fine:group-hover:scale-[1.07]"
+          className="object-cover transition-transform duration-[1.2s] ease-out-expo hover-fine:group-hover:scale-[1.07]"
         />
         <span className="glass glass-sheen absolute left-4 top-4 rounded-full px-3 py-1.5 text-sm font-medium text-ink">
           {product.code}

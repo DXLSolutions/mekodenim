@@ -3,6 +3,7 @@ import { Clock3, FileText, PackageSearch } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { COMPANY } from "@/data/company";
+import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 
 export const metadata: Metadata = {
   title: "Request a quote",
@@ -68,8 +69,9 @@ export default function InquiryPage() {
                 href={COMPANY.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ink mt-5 w-full"
+                className="btn btn-whatsapp group mt-5 w-full"
               >
+                <WhatsAppIcon className="ico-pulse h-5 w-5 text-white" />
                 Open WhatsApp
               </a>
             </div>

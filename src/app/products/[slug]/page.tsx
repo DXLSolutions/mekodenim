@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MessageCircle, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { ProductCard } from "@/components/site/product-card";
 import { AddToRequest } from "@/components/site/add-to-request";
@@ -12,6 +12,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { COMPANY } from "@/data/company";
 import { getProduct, getProducts, getProductsByCategory } from "@/lib/catalog";
 import { PRODUCTS as LAUNCH_CATALOG } from "@/data/products";
+import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 
 // Published products are prerendered; ones added later render on first visit and are then cached.
 export async function generateStaticParams() {
@@ -114,9 +115,9 @@ export default async function ProductPage({
                   href={`${COMPANY.whatsapp}?text=${encodeURIComponent(`Hello MDM, I'd like details on ${product.code} ${product.name}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-ghost text-ink"
+                  className="btn btn-whatsapp group"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask
+                  <WhatsAppIcon className="ico-pulse h-5 w-5 text-white" /> Ask
                   on WhatsApp
                 </a>
               </div>

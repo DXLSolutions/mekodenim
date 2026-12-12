@@ -3,6 +3,7 @@ import { COMPANY } from "@/data/company";
 import { Reveal } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Liquid } from "@/components/motion/liquid";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 export function CtaBanner({ title = "Tell us what you are developing.", text = "Share the article, quantity and timeline. Our team replies within one business day with next steps for sampling and pricing." }: { title?: string; text?: string }) {
   return (
@@ -19,7 +20,8 @@ export function CtaBanner({ title = "Tell us what you are developing.", text = "
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
               <Magnetic className="block"><Link href="/inquiry" className="btn btn-light w-full">Request a quote</Link></Magnetic>
-              <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost text-white">
+              <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp group">
+                <WhatsAppIcon className="ico-pulse h-5 w-5 text-white" />
                 Message us on WhatsApp
               </a>
             </div>

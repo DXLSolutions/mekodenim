@@ -10,6 +10,7 @@ import { CATEGORIES, COMPANY, NAV } from "@/data/company";
 import { useRequestList } from "./request-list";
 import { cn } from "@/lib/utils";
 import { lockScroll } from "@/lib/scroll-lock";
+import { Logo } from "./logo";
 
 /** Pages whose first section is a dark banner the header can sit over. */
 // Pages that open on a dark banner get a transparent, light header at the top. The home hero is light.
@@ -83,9 +84,9 @@ export function Header() {
               </span>
               <a
                 href={COMPANY.phoneHref}
-                className="hidden items-center gap-2 opacity-90 hover:opacity-100 sm:flex"
+                className="group hidden items-center gap-2 opacity-90 hover:opacity-100 sm:flex"
               >
-                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                <Phone className="ico-ring h-3.5 w-3.5" aria-hidden="true" />
                 {COMPANY.phone}
               </a>
             </div>
@@ -100,17 +101,10 @@ export function Header() {
         >
           <Link
             href="/"
-            className="group flex items-center gap-3 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-selvedge focus-visible:ring-offset-4"
+            className="group flex items-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-selvedge focus-visible:ring-offset-4"
             title="Meko Denim Mills home"
           >
-            <span className="text-2xl font-medium tracking-[0.14em] transition-[letter-spacing] duration-500 group-hover:tracking-[0.2em] motion-reduce:transition-none">
-              MDM
-            </span>
-            <span className="hidden border-l border-current/30 pl-3 text-[0.7rem] leading-tight opacity-80 sm:block">
-              Meko Denim
-              <br />
-              Mills
-            </span>
+            <Logo />
           </Link>
 
           <nav
@@ -164,7 +158,7 @@ export function Header() {
               type="button"
               onClick={() => setOpen(true)}
               className={cn(
-                "relative flex h-11 items-center gap-2 rounded-full px-4 text-[0.95rem] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-selvedge",
+                "group relative flex h-11 items-center gap-2 rounded-full px-4 text-[0.95rem] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-selvedge",
                 clear
                   ? "bg-white/15 hover:bg-white/25"
                   : flat
@@ -173,7 +167,7 @@ export function Header() {
               )}
               aria-label={`Open request list, ${count} items`}
             >
-              <ClipboardList className="h-5 w-5" aria-hidden="true" />
+              <ClipboardList className="ico-bob h-5 w-5" aria-hidden="true" />
               <span className="hidden sm:inline">Request list</span>
               <motion.span
                 key={count}
@@ -305,11 +299,11 @@ export function Header() {
                   >
                     <Link
                       href={item.href}
-                      className="flex items-center justify-between py-4 text-3xl font-light tracking-tight"
+                      className="group flex items-center justify-between py-4 text-3xl font-light tracking-tight"
                     >
                       {item.label}
                       <ArrowUpRight
-                        className="h-6 w-6 text-chambray"
+                        className="ico-nudge h-6 w-6 text-chambray"
                         aria-hidden="true"
                       />
                     </Link>

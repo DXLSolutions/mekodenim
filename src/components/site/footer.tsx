@@ -3,6 +3,8 @@ import { CATEGORIES, COMPANY, NAV } from "@/data/company";
 import { Marquee } from "@/components/motion/marquee";
 import { Liquid } from "@/components/motion/liquid";
 import { FooterWordmark } from "./footer-wordmark";
+import { Logo } from "./logo";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 export function Footer() {
   return (
@@ -14,7 +16,9 @@ export function Footer() {
       </div>
       <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <p className="text-3xl font-medium tracking-[0.14em]">MDM</p>
+          <Link href="/" className="group inline-flex rounded-xl" title="Meko Denim Mills home">
+            <Logo size="lg" compact />
+          </Link>
           <p className="mt-4 max-w-[34ch] text-chambray">{COMPANY.legalName}. A B2B textile manufacturer within the Mekotex Group.</p>
           <Link href="/inquiry" className="btn btn-red mt-6">
             Request a quote
@@ -47,14 +51,26 @@ export function Footer() {
         <div>
           <h3 className="font-medium">Visit or call</h3>
           <address className="mt-4 space-y-2.5 not-italic text-chambray">
-            <p>{COMPANY.address}</p>
-            <p>
-              <a className="tick-link" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            <p className="group flex gap-3">
+              <MapPin className="ico-pin mt-1 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+              {COMPANY.address}
             </p>
             <p>
-              <a className="tick-link" href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+              <a className="group flex min-h-11 items-center gap-3 hover:text-white" href={`mailto:${COMPANY.email}`}>
+                <Mail className="ico-bob h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                {COMPANY.email}
+              </a>
             </p>
-            <p>{COMPANY.hours}</p>
+            <p>
+              <a className="group flex min-h-11 items-center gap-3 hover:text-white" href={COMPANY.phoneHref}>
+                <Phone className="ico-ring h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                {COMPANY.phone}
+              </a>
+            </p>
+            <p className="group flex gap-3">
+              <Clock className="ico-tick mt-1 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+              {COMPANY.hours}
+            </p>
           </address>
         </div>
       </div>

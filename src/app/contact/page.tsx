@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { PageHero } from "@/components/site/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Reveal } from "@/components/motion/reveal";
@@ -14,23 +15,29 @@ export const metadata: Metadata = {
 const CHANNELS = [
   {
     icon: Mail,
+    motion: "ico-bob",
+    tile: "bg-ink text-white",
     label: "Email",
     value: COMPANY.email,
     href: `mailto:${COMPANY.email}`,
   },
   {
     icon: Phone,
+    motion: "ico-ring",
+    tile: "bg-ink text-white",
     label: "Phone",
     value: COMPANY.phone,
     href: COMPANY.phoneHref,
   },
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
+    motion: "ico-pulse",
+    tile: "bg-whatsapp text-white",
     label: "WhatsApp",
     value: "Chat with our team",
     href: COMPANY.whatsapp,
   },
-  { icon: Clock, label: "Office hours", value: COMPANY.hours },
+  { icon: Clock, motion: "ico-tick", tile: "bg-ink text-white", label: "Office hours", value: COMPANY.hours },
 ];
 
 export default function ContactPage() {
@@ -49,8 +56,8 @@ export default function ContactPage() {
             {CHANNELS.map((c, i) => {
               const inner = (
                 <>
-                  <span className="icon-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-white">
-                    <c.icon className="h-5 w-5" aria-hidden="true" />
+                  <span className={`icon-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${c.tile}`}>
+                    <c.icon className={`${c.motion} h-5 w-5`} aria-hidden="true" />
                   </span>
                   <span>
                     <span className="block text-sm text-slate">{c.label}</span>

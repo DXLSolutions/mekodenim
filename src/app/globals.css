@@ -13,7 +13,8 @@
   --color-slate: #3f4d58;
   --color-line: #d5dde3;
   --color-success: #1e6b4b;
-  --color-whatsapp: #15803d;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-ink: #0b3d22;
 
   --font-sans: var(--font-jost), "Avenir Next", system-ui, sans-serif;
 
@@ -633,3 +634,33 @@ html.js .reveal:not([data-shown]) {
   html.js .reveal:not([data-shown]) { opacity: 1; transform: none; }
   .reveal { transition: none; }
 }
+
+/* ── WhatsApp ─────────────────────────────────────────────────────────────
+   The official light green. Text on it is a deep green, since white text on
+   #25d366 falls below readable contrast; the glyph itself stays white. */
+.btn-whatsapp { background: var(--color-whatsapp); color: var(--color-whatsapp-ink); }
+.btn-whatsapp::after { background: var(--color-whatsapp-ink); opacity: 0.12; }
+
+/* ── Icon motion ──────────────────────────────────────────────────────────
+   Small, purposeful moves an icon makes when its .group is hovered or focused:
+   a phone rings, a list bobs, an arrow nudges on, a pin drops, a clock ticks. */
+@media (prefers-reduced-motion: no-preference) {
+  .group:is(:hover, :focus-visible) .ico-ring { animation: ico-ring 0.7s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .ico-bob { animation: ico-bob 0.6s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .ico-pin { animation: ico-pin 0.6s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .ico-tick { animation: ico-tick 0.8s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .ico-pulse { animation: ico-pulse 0.7s var(--ease-out-expo); }
+  .ico-nudge { transition: transform 0.4s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .ico-nudge { transform: translate(3px, -3px); }
+  .ico-slide { transition: transform 0.4s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .ico-slide { transform: translateX(4px); }
+
+  /* Logo: the twill lines slide along the weave */
+  .logo-twill { transition: transform 0.7s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .logo-twill { transform: translate(5px, -7.5px); }
+}
+@keyframes ico-ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-16deg); } 40% { transform: rotate(13deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
+@keyframes ico-bob { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } 70% { transform: translateY(1px); } }
+@keyframes ico-pin { 0% { transform: translateY(0); } 35% { transform: translateY(-4px); } 65% { transform: translateY(1px); } 100% { transform: translateY(0); } }
+@keyframes ico-tick { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes ico-pulse { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.18); } }
