@@ -2,224 +2,216 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowDown, Check, Plus } from "lucide-react";
 import { useIntro } from "@/components/site/intro";
-import { WordRise } from "@/components/motion/reveal";
-import { Magnetic } from "@/components/motion/magnetic";
-import { CATEGORIES } from "@/data/company";
+import { useRequestList } from "@/components/site/request-list";
+import type { Product } from "@/data/products";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const soft = { type: "spring", stiffness: 120, damping: 18, mass: 0.9 } as const;
+const spring = { type: "spring", stiffness: 420, damping: 26 } as const;
 
-// What each swatch's sewn-in label and paper tag say
-const LABELS: Record<string, { code: string; spec: string }> = {
-  "denim-fabric": { code: "DF", spec: "3x1 twill, 10 to 14 oz" },
-  "denim-garments": { code: "DG", spec: "Cut, sewn and washed" },
-  knitwear: { code: "KW", spec: "Jersey, fleece and rib" },
-};
-
-/** Home hero: a warm cotton table with a swatch book of the three ranges. */
-export function Hero() {
+/**
+ * Home hero (Hallmark redesign, Counter posture). The visual is the job: a mill's swatch card.
+ * Buyers pick the cloth they want to feel, each pick joins the request list, and the button
+ * carries them to the inquiry.
+ */
+export function Hero({ products }: { products: Product[] }) {
   const { ready } = useIntro();
-  const { scrollY } = useScroll();
-  const textY = useTransform(scrollY, [0, 800], [0, 120]);
-  const bookY = useTransform(scrollY, [0, 800], [0, -60]);
+  const reduce = useReducedMotion();
+  const { has, toggle, items } = useRequestList();
+  const swatches = products.slice(0, 6);
+  const picked = swatches.filter((p) => has(p.slug)).length;
+
+  const rise = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { y: 18 },
+          animate: ready ? { y: 0 } : undefined,
+          transition: { duration: 0.8, delay, ease },
+        };
 
   return (
-    <section className="relative isolate overflow-hidden bg-cotton text-ink">
-      {/* Warm light from the top right, and a faint twill in the cloth of the table */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_80%_20%,#fffdf6_0%,transparent_70%),radial-gradient(ellipse_60%_50%_at_10%_90%,rgb(169_188_203/0.35)_0%,transparent_70%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [background-image:repeating-linear-gradient(135deg,rgb(2_38_54/0.05)_0_1px,transparent_1px_7px)]" />
-
-      <div className="shell grid min-h-[100svh] items-center gap-14 pb-16 pt-32 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-20 lg:pt-36">
-        <motion.div style={{ y: textY }}>
-          <motion.p
-            className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/70 py-1.5 pl-2 pr-4 text-sm text-slate backdrop-blur"
-            initial={{ opacity: 0, y: 12 }}
-            animate={ready ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.8, ease }}
+    <section className="relative isolate overflow-x-clip bg-cotton text-ink">
+      <div className="shell grid min-h-svh items-center gap-12 pb-16 pt-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:pb-14 lg:pt-36">
+        <div className="min-w-0">
+          <motion.h1
+            className="text-[clamp(3.1rem,6.6vw,6.25rem)] font-light leading-[0.95] tracking-[-0.045em] [overflow-wrap:break-word]"
+            {...rise(0.05)}
           >
-            <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-medium text-white">Since 1979</span>
-            Denim and knitwear from Karachi
-          </motion.p>
-
-          <h1 className="mt-7 text-[clamp(3rem,7.4vw,7.25rem)] font-light leading-[0.92] tracking-[-0.045em]">
-            <WordRise text="Made to be" play={ready} delay={0.1} />
-            <br />
-            <WordRise text="worn in." play={ready} delay={0.25} />
-          </h1>
-
+            Feel the cloth first.
+          </motion.h1>
           <motion.p
-            className="mt-7 max-w-[44ch] text-lg leading-relaxed text-slate sm:text-xl"
-            initial={{ y: 20 }}
-            animate={ready ? { y: 0 } : undefined}
-            transition={{ duration: 0.9, delay: 0.5, ease }}
+            className="mt-6 max-w-[34ch] text-xl leading-relaxed text-slate"
+            {...rise(0.15)}
           >
-            Fabric, garments and knitwear for brands that care how a piece feels on the hundredth wear, spun, woven, washed and stitched under one group.
+            Pick swatches from the card and request them with your quote.
           </motion.p>
 
           <motion.div
-            className="mt-9 grid gap-3 sm:flex sm:flex-wrap"
-            initial={{ y: 20 }}
-            animate={ready ? { y: 0 } : undefined}
-            transition={{ duration: 0.9, delay: 0.65, ease }}
+            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4"
+            {...rise(0.25)}
           >
-            <Magnetic>
-              <Link href="/catalog" className="btn btn-ink group w-full sm:w-auto">
-                Explore the catalog
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-            </Magnetic>
-            <Magnetic>
-              <Link href="/inquiry" className="btn btn-ghost w-full text-ink sm:w-auto">
-                Request a swatch
-              </Link>
-            </Magnetic>
+            <Link href="/inquiry" className="btn btn-ink min-w-56">
+              {picked > 0 ? (
+                <>
+                  Request swatches
+                  <span className="rounded-full bg-white px-2 py-0.5 text-sm tabular-nums text-ink">
+                    {picked}
+                  </span>
+                </>
+              ) : (
+                "Request a sample"
+              )}
+            </Link>
+            <Link href="/catalog" className="link-u font-medium">
+              Explore the catalog
+            </Link>
           </motion.div>
 
-          <motion.a
+          <a
             href="#pathways"
-            className="group mt-12 hidden items-center gap-3 text-sm text-slate hover:text-ink lg:inline-flex"
-            initial={{ opacity: 0 }}
-            animate={ready ? { opacity: 1 } : undefined}
-            transition={{ duration: 1, delay: 1 }}
+            className="group mt-14 hidden items-center gap-3 text-slate hover:text-ink lg:inline-flex"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white transition-colors group-hover:bg-ink group-hover:text-white">
-              <motion.span animate={{ y: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </motion.span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white transition-colors duration-300 group-hover:border-ink motion-reduce:transition-none">
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </span>
             Three ranges, one mill
-          </motion.a>
-        </motion.div>
+          </a>
+        </div>
 
-        <motion.div style={{ y: bookY }}>
-          <SwatchBook play={ready} />
+        <motion.div
+          className="min-w-0"
+          initial={reduce ? false : { y: 40, rotate: 0 }}
+          animate={ready ? { y: 0, rotate: reduce ? 0 : -1.5 } : undefined}
+          transition={{ duration: 1.1, delay: 0.2, ease }}
+        >
+          <SwatchCard
+            swatches={swatches}
+            has={has}
+            toggle={toggle}
+            total={items.length}
+          />
         </motion.div>
       </div>
     </section>
   );
 }
 
-/** Three fabric swatches fanned like a sample book. Hover spreads them; click or swipe brings one forward. */
-function SwatchBook({ play }: { play: boolean }) {
-  const reduce = useReducedMotion();
-  const [front, setFront] = useState(0);
-  const [open, setOpen] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const n = CATEGORIES.length;
-
-  useEffect(() => {
-    if (reduce || paused || !play) return;
-    const id = setInterval(() => setFront((f) => (f + 1) % n), 4200);
-    return () => clearInterval(id);
-  }, [reduce, paused, play, n]);
-
-  const active = CATEGORIES[front];
-
+function SwatchCard({
+  swatches,
+  has,
+  toggle,
+  total,
+}: {
+  swatches: Product[];
+  has: (slug: string) => boolean;
+  toggle: ReturnType<typeof useRequestList>["toggle"];
+  total: number;
+}) {
   return (
-    <div
-      className="relative mx-auto w-full max-w-[520px]"
-      onPointerEnter={(e) => {
-        if (e.pointerType === "mouse") {
-          setOpen(true);
-          setPaused(true);
-        }
-      }}
-      onPointerLeave={() => {
-        setOpen(false);
-        setPaused(false);
-      }}
-    >
-      <div className="relative aspect-[4/4.4]">
-        {CATEGORIES.map((c, i) => {
-          const depth = (i - front + n) % n; // 0 = front
-          const side = depth === 0 ? 0 : depth === 1 ? 1 : -1;
-          return (
-            <motion.button
-              key={c.slug}
-              type="button"
-              onClick={() => depth !== 0 && setFront(i)}
-              aria-label={depth === 0 ? `${c.name} swatch` : `Show ${c.name}`}
-              tabIndex={depth === 0 ? -1 : 0}
-              className="absolute inset-x-[9%] bottom-[6%] top-[4%] origin-bottom cursor-pointer rounded-[30px] bg-white p-2.5 text-left shadow-[0_30px_60px_-30px_rgb(2_38_54/0.45),0_2px_6px_rgb(2_38_54/0.06)] active:cursor-grabbing"
-              style={{ zIndex: n - depth }}
-              initial={{ opacity: 0, y: 80 }}
-              animate={
-                play
-                  ? {
-                      opacity: 1,
-                      y: depth === 0 ? 0 : open ? 10 : 18,
-                      x: side * (open ? 92 : 34),
-                      rotate: side * (open ? 9 : 5),
-                      scale: depth === 0 ? 1 : 0.94,
-                    }
-                  : undefined
-              }
-              transition={soft}
-              drag={depth === 0 ? "x" : false}
-              dragSnapToOrigin
-              dragElastic={0.35}
-              onDragEnd={(_, info) => {
-                if (Math.abs(info.offset.x) > 60) setFront((f) => (f + (info.offset.x < 0 ? 1 : n - 1)) % n);
-              }}
-            >
-              <div className="relative h-full overflow-hidden rounded-[22px] bg-mist">
-                <Image
-                  src={c.image}
-                  alt={c.imageAlt}
-                  fill
-                  priority={i === 0}
-                  sizes="(min-width: 1024px) 420px, 80vw"
-                  className="pointer-events-none object-cover"
-                  draggable={false}
-                />
-                {/* Stitching just inside the edge */}
-                <span className="pointer-events-none absolute inset-2.5 rounded-[16px] border-[1.5px] border-dashed border-white/70" aria-hidden="true" />
-                {/* Sewn-in label */}
-                <span className="pointer-events-none absolute right-5 top-0 flex w-14 flex-col items-center rounded-b-xl bg-selvedge pb-2.5 pt-3 text-center text-white shadow-md">
-                  <span className="text-[0.62rem] font-medium tracking-wide opacity-80">MDM</span>
-                  <span className="mt-0.5 text-sm font-medium leading-tight">{LABELS[c.slug].code}</span>
-                </span>
-              </div>
-            </motion.button>
-          );
-        })}
-
-        {/* Paper tag for the front swatch */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.slug}
-            className="glass absolute -left-2 bottom-0 z-10 w-[min(70%,300px)] rounded-[22px] p-4 sm:-left-6 sm:p-5"
-            initial={{ opacity: 0, y: 16, rotate: -4 }}
-            animate={play ? { opacity: 1, y: 0, rotate: -2 } : undefined}
-            exit={{ opacity: 0, y: 10, rotate: -6 }}
-            transition={{ duration: 0.5, ease }}
-          >
-            <p className="text-sm text-slate">{LABELS[active.slug].spec}</p>
-            <div className="mt-1 flex items-center justify-between gap-3">
-              <p className="text-xl font-medium tracking-tight sm:text-2xl">{active.name}</p>
-              <Link
-                href={`/catalog/${active.slug}`}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform duration-500 hover:rotate-45"
-                aria-label={`Open ${active.name}`}
-              >
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+    <div className="relative mx-auto max-w-[640px] lg:max-w-[500px] rounded-[28px] bg-white p-5 shadow-[0_40px_70px_-40px_var(--color-ink),0_2px_0_var(--color-line)] sm:p-7">
+      {/* The card's header, as printed on a mill's sample card, with its punched hanging hole */}
+      <div className="flex items-start justify-between gap-4 border-b border-dashed border-line pb-5">
+        <div>
+          <p className="text-2xl font-medium tracking-tight">
+            Meko Denim Mills
+          </p>
+          <p className="mt-1 text-slate">Swatch card, Karachi</p>
+        </div>
+        <span
+          className="mt-1 h-5 w-5 shrink-0 rounded-full bg-cotton shadow-[inset_0_2px_3px_var(--color-line)]"
+          aria-hidden="true"
+        />
       </div>
 
-      {/* Which swatch is in front */}
-      <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label="Fabric ranges">
-        {CATEGORIES.map((c, i) => (
-          <button key={c.slug} role="tab" aria-selected={i === front} aria-label={c.name} onClick={() => setFront(i)} className="group flex h-8 items-center px-1">
-            <span className={`block h-1.5 rounded-full transition-all duration-500 ${i === front ? "w-8 bg-ink" : "w-1.5 bg-chambray group-hover:bg-slate"}`} />
-          </button>
-        ))}
+      <ul
+        className="mt-5 grid grid-cols-3 gap-3 sm:gap-4"
+        aria-label="Swatches"
+      >
+        {swatches.map((p, i) => {
+          const on = has(p.slug);
+          return (
+            <li key={p.slug} className="min-w-0">
+              <button
+                type="button"
+                aria-pressed={on}
+                aria-label={`${on ? "Remove" : "Add"} ${p.name} ${on ? "from" : "to"} your request`}
+                onClick={() =>
+                  toggle({
+                    slug: p.slug,
+                    name: p.name,
+                    code: p.code,
+                    kind: "product",
+                    image: p.image,
+                  })
+                }
+                className="group block w-full rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-selvedge focus-visible:ring-offset-4"
+              >
+                <span
+                  className={`relative block aspect-square overflow-hidden rounded-2xl bg-mist outline outline-2 outline-offset-2 transition-[outline-color,transform] duration-300 group-hover:-translate-y-1 group-active:scale-[0.97] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 ${on ? "outline-ink" : "outline-transparent"}`}
+                >
+                  <Image
+                    src={p.image}
+                    alt={p.alt}
+                    fill
+                    priority={i < 3}
+                    sizes="(min-width: 1024px) 190px, 30vw"
+                    className="object-cover"
+                  />
+                  {/* Pinking-shear edge: the zigzag a cut swatch carries */}
+                  <span
+                    className="absolute inset-x-0 bottom-0 h-2 bg-white [mask:conic-gradient(from_-45deg_at_bottom,transparent_0_90deg,black_0)_50%/10px_100%]"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-300 motion-reduce:transition-none ${on ? "bg-ink text-white" : "bg-white text-ink"}`}
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={on ? "on" : "off"}
+                        initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
+                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                        exit={{ scale: 0.4, rotate: 90, opacity: 0 }}
+                        transition={spring}
+                      >
+                        {on ? (
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </span>
+                <span className="mt-2.5 line-clamp-2 block text-sm font-medium leading-snug">
+                  {p.name}
+                </span>
+                <span className="block text-sm tabular-nums text-slate">
+                  {p.code}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-5 flex items-center justify-between gap-4 border-t border-dashed border-line pt-4 text-slate">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p
+            key={total}
+            initial={{ y: 8, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -8, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            {total === 0 ? "Nothing picked yet" : `${total} in your request`}
+          </motion.p>
+        </AnimatePresence>
+        <Link href="/catalog" className="link-u text-ink">
+          More cloth
+        </Link>
       </div>
     </div>
   );
