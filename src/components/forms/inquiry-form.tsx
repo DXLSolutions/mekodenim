@@ -191,7 +191,7 @@ export function InquiryForm() {
                           {items.map((it) => (
                             <motion.li key={it.slug} layout initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} className="flex items-center gap-2 rounded-full bg-mist py-1.5 pl-4 pr-1.5">
                               <span className="font-medium">{it.name}</span>
-                              {it.code && <span className="text-sm text-slate">{it.code}</span>}
+                              {it.code && <span className="code text-sm text-slate">{it.code}</span>}
                               <button type="button" onClick={() => remove(it.slug)} className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white" aria-label={`Remove ${it.name}`}>
                                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>

@@ -43,13 +43,13 @@ export default async function InsightPage({
         <div className="shell">
           <div className="mx-auto max-w-[68ch]">
             <p className="text-slate">Published {post.date}</p>
-            <div className="mt-8 space-y-6 text-[1.175rem] leading-[1.8] text-ink">
+            <div className="mt-8 space-y-6 font-serif text-[1.2rem] leading-[1.75] text-ink">
               {post.body.map((para, i) => (
                 <Reveal key={i} y={16}>
                   <p
                     className={
                       i === 0
-                        ? "text-2xl font-light leading-relaxed"
+                        ? "text-[1.55rem] leading-normal"
                         : undefined
                     }
                   >

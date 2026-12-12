@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Jost } from "next/font/google";
+import { IBM_Plex_Mono, Jost, Newsreader } from "next/font/google";
 import { Toaster } from "sonner";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -14,6 +14,21 @@ import "./globals.css";
 const jost = Jost({
   subsets: ["latin"],
   variable: "--font-jost",
+  display: "swap",
+});
+
+// Technical data (article codes, spec values, references), set the way a spec sheet sets it.
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
+// Long-form reading in Insights articles.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -34,7 +49,7 @@ export const viewport: Viewport = { themeColor: "#022636" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={jost.variable} suppressHydrationWarning>
+    <html lang="en" className={`${jost.variable} ${plexMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks that scripting runs, so reveal-on-scroll may hide content first; without it everything shows. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

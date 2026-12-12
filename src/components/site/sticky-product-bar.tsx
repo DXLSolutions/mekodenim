@@ -55,7 +55,7 @@ export function StickyProductBar({
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium">{item.name}</p>
-              <p className="text-sm text-slate">{item.code}</p>
+              <p className="code text-sm text-slate">{item.code}</p>
             </div>
             <div className="hidden sm:block">
               <AddToRequest item={item} />

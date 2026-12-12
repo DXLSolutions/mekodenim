@@ -27,7 +27,7 @@ export function SpecTable({
           className={`row-hover grid grid-cols-[130px_1fr] gap-4 px-6 py-4 sm:grid-cols-[200px_1fr] ${i % 2 ? "bg-white" : "bg-cotton/60"}`}
         >
           <dt className="text-slate">{s.label}</dt>
-          <dd className="font-medium tabular-nums">{s.value}</dd>
+          <dd className="code font-medium">{s.value}</dd>
         </motion.div>
       ))}
     </motion.dl>

@@ -60,7 +60,7 @@ export function ProductGallery({
       </motion.div>
 
       <motion.span
-        className="glass absolute left-5 top-5 rounded-full px-4 py-2 font-medium"
+        className="glass code absolute left-5 top-5 rounded-full px-4 py-2 font-medium"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: zoom ? 0 : 1, y: 0 }}
         transition={{ duration: 0.4, delay: zoom ? 0 : 0.2 }}

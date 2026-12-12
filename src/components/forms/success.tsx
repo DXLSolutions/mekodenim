@@ -28,7 +28,7 @@ export function SuccessPanel({ title, reference, children }: { title: string; re
       <h2 className="mt-7 text-3xl font-normal tracking-tight">{title}</h2>
       <div className="mt-6 inline-flex items-center gap-3 rounded-full bg-mist py-2 pl-5 pr-2">
         <span className="text-slate">Reference</span>
-        <span className="font-semibold tracking-wide">{reference}</span>
+        <span className="code font-medium">{reference}</span>
         <button
           type="button"
           onClick={() => {

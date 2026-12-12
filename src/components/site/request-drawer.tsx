@@ -112,7 +112,7 @@ export function RequestDrawer() {
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-medium">{item.name}</p>
-                          <p className="text-sm text-slate">
+                          <p className={`text-sm text-slate ${item.code ? "code" : ""}`}>
                             {item.code ??
                               (item.kind === "category"
                                 ? "Whole category"
