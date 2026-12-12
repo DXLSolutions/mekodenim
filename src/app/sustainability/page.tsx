@@ -38,7 +38,7 @@ export default function SustainabilityPage() {
                 <p className={i === 0 ? "text-chambray" : "text-indigo"}>
                   {m.label}
                 </p>
-                <p className="mt-4 text-6xl font-extralight tracking-tight">
+                <p className="mt-4 text-6xl font-light tracking-tight">
                   {m.value}
                 </p>
                 <p className="mt-1 text-lg">{m.unit}</p>

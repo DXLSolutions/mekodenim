@@ -55,7 +55,7 @@ export default function CapabilitiesPage() {
                 delay={i * 0.06}
                 className="group grid items-center gap-3 rounded-[28px] border border-line p-7 sm:gap-6 transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white sm:grid-cols-[120px_1fr_1.4fr] sm:p-9"
               >
-                <span className="text-6xl font-extralight text-indigo group-hover:text-selvedge">
+                <span className="text-6xl font-light text-indigo group-hover:text-selvedge">
                   {op.index}
                 </span>
                 <h3 className="text-3xl font-normal tracking-tight">
@@ -86,7 +86,7 @@ export default function CapabilitiesPage() {
                 delay={i * 0.08}
                 className="lift rounded-[28px] border border-white/15 bg-white/5 p-8 hover:border-white/40 hover:bg-white/10"
               >
-                <h3 className="text-2xl font-normal">{s.title}</h3>
+                <h3 className="h-card">{s.title}</h3>
                 <p className="mt-3 text-white/80">{s.text}</p>
               </Reveal>
             ))}
@@ -106,7 +106,7 @@ export default function CapabilitiesPage() {
                 delay={i * 0.08}
                 className="lift rounded-[28px] bg-mist p-8"
               >
-                <h3 className="text-2xl font-medium tracking-tight">
+                <h3 className="h-card">
                   {c.name}
                 </h3>
                 <p className="mt-2 text-indigo">{c.short}</p>

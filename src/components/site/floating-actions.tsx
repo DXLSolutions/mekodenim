@@ -61,7 +61,7 @@ export function FloatingActions() {
         className="group pointer-events-auto flex h-14 items-center gap-0 overflow-hidden rounded-full bg-whatsapp pl-3.5 pr-3.5 text-whatsapp-ink shadow-[0_14px_34px_-12px_var(--color-whatsapp)] outline-none transition-[gap,padding] duration-500 focus-visible:ring-2 focus-visible:ring-selvedge focus-visible:ring-offset-2 hover:gap-2 hover:pr-5"
       >
         <WhatsAppIcon className="ico-pulse h-7 w-7 text-white" />
-        <span className="max-w-0 whitespace-nowrap font-semibold opacity-0 transition-[max-width,opacity] duration-500 group-hover:max-w-40 group-focus-visible:max-w-40 group-focus-visible:opacity-100 group-hover:opacity-100">
+        <span className="max-w-0 whitespace-nowrap font-medium opacity-0 transition-[max-width,opacity] duration-500 group-hover:max-w-40 group-focus-visible:max-w-40 group-focus-visible:opacity-100 group-hover:opacity-100">
           Chat on WhatsApp
         </span>
       </motion.a>

@@ -30,9 +30,9 @@ export default function CertificationsPage() {
                   </span>
                   <span className="rounded-full bg-mist px-3 py-1 text-sm text-slate">Demo record</span>
                 </div>
-                <h2 className="mt-6 text-2xl font-medium tracking-tight">{c.name}</h2>
+                <h2 className="h-card mt-6">{c.name}</h2>
                 <p className="mt-2 flex-1 text-slate">{c.scope}</p>
-                <dl className="mt-6 space-y-3 border-t border-line pt-5 text-[0.95rem]">
+                <dl className="mt-6 space-y-3 border-t border-line pt-5 text-base">
                   <div className="flex items-center gap-3"><Building2 className="h-4 w-4 text-indigo" aria-hidden="true" /><dt className="sr-only">Issuer</dt><dd>{c.issuer}</dd></div>
                   <div className="flex items-center gap-3"><Hash className="h-4 w-4 text-indigo" aria-hidden="true" /><dt className="sr-only">Reference</dt><dd>{c.reference}</dd></div>
                   <div className="flex items-center gap-3"><Calendar className="h-4 w-4 text-indigo" aria-hidden="true" /><dt className="sr-only">Validity</dt><dd>{c.validity}</dd></div>

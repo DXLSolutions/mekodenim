@@ -35,7 +35,7 @@ export default function InsightsPage() {
               <p className="text-chambray">
                 {lead.category} · {lead.date} · {lead.readingTime}
               </p>
-              <h2 className="mt-5 max-w-[22ch] text-[clamp(2rem,4vw,3.5rem)] font-light leading-tight tracking-tight">
+              <h2 className="mt-5 max-w-[22ch] text-[clamp(2rem,4vw,3.5rem)] font-normal leading-tight tracking-tight">
                 {lead.title}
               </h2>
               <p className="mt-5 max-w-[60ch] text-lg text-white/80">
@@ -56,7 +56,7 @@ export default function InsightsPage() {
                   <p className="text-sm font-medium text-indigo">
                     {post.category} · {post.readingTime}
                   </p>
-                  <h3 className="mt-4 text-2xl font-normal leading-snug tracking-tight group-hover:underline group-hover:decoration-selvedge group-hover:decoration-2 group-hover:underline-offset-4">
+                  <h3 className="h-card mt-4 group-hover:underline group-hover:decoration-selvedge group-hover:decoration-2 group-hover:underline-offset-4">
                     {post.title}
                   </h3>
                   <p className="mt-3 flex-1 text-slate">{post.excerpt}</p>

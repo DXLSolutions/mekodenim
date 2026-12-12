@@ -50,7 +50,7 @@ export function RequestDrawer() {
           >
             <div className="flex items-center justify-between border-b border-line p-6">
               <div>
-                <h2 className="text-2xl font-normal tracking-tight">
+                <h2 className="h-panel">
                   Your request list
                 </h2>
                 <p className="text-sm text-slate">

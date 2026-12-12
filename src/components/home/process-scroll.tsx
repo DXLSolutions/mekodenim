@@ -9,7 +9,7 @@ function Card({ op, i }: { op: (typeof OPERATIONS)[number]; i: number }) {
   return (
     <article className="shine relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden rounded-[32px] border border-white/15 bg-gradient-to-br from-indigo to-ink p-7 sm:p-8 lg:p-10">
       <div className="flex items-start justify-between">
-        <span className="text-[clamp(4.5rem,9vw,8rem)] font-extralight leading-none text-white/25">{op.index}</span>
+        <span className="text-[clamp(4.5rem,9vw,8rem)] font-light leading-none text-white/25">{op.index}</span>
         <span className="rounded-full bg-white/10 px-3 py-1 text-sm text-chambray">Step {i + 1} of {OPERATIONS.length}</span>
       </div>
       <div className="mt-10">

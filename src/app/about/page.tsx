@@ -92,12 +92,12 @@ export default function AboutPage() {
                 delay={i * 0.12}
                 className="relative"
               >
-                <p className="text-5xl font-extralight">{t.year}</p>
+                <p className="text-5xl font-light">{t.year}</p>
                 <span
                   className="relative mt-5 block h-5 w-5 rounded-full border-4 border-ink bg-selvedge"
                   aria-hidden="true"
                 />
-                <h3 className="mt-5 text-2xl font-normal">{t.title}</h3>
+                <h3 className="h-card mt-5">{t.title}</h3>
                 <p className="mt-2 max-w-[34ch] text-white/80">{t.text}</p>
               </Reveal>
             ))}

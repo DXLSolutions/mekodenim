@@ -114,13 +114,13 @@ export default async function HomePage() {
             <dl className="mt-10 grid grid-cols-2 gap-6">
               <div className="rounded-[28px] bg-ink p-7 text-white">
                 <dt className="text-chambray">Mekotex Group founded</dt>
-                <dd className="mt-2 text-6xl font-extralight tracking-tight">
+                <dd className="mt-2 text-6xl font-light tracking-tight">
                   1979
                 </dd>
               </div>
               <div className="rounded-[28px] bg-mist p-7">
                 <dt className="text-slate">Meko Denim Mills incorporated</dt>
-                <dd className="mt-2 text-6xl font-extralight tracking-tight">
+                <dd className="mt-2 text-6xl font-light tracking-tight">
                   2021
                 </dd>
               </div>
@@ -205,7 +205,7 @@ export default async function HomePage() {
                   <p className="text-sm font-medium text-indigo group-hover:text-chambray">
                     {post.category} · {post.readingTime}
                   </p>
-                  <h3 className="mt-4 flex-1 text-2xl font-normal leading-snug tracking-tight">
+                  <h3 className="h-card mt-4 flex-1">
                     {post.title}
                   </h3>
                   <p className="mt-4 text-slate group-hover:text-white/80">

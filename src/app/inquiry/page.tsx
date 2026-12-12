@@ -45,7 +45,7 @@ export default function InquiryPage() {
           </div>
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[28px] bg-ink p-8 text-white">
-              <h2 className="text-2xl font-normal">What happens next</h2>
+              <h2 className="h-panel">What happens next</h2>
               <ol className="mt-6 space-y-6">
                 {NEXT.map((n, i) => (
                   <li key={n.title} className="group flex gap-4">

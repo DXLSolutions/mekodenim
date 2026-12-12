@@ -112,7 +112,7 @@ export default function ContactPage() {
             delay={0.1}
             className="rounded-4xl bg-white p-7 shadow-[0_30px_80px_-50px_rgb(2_38_54/0.5)] sm:p-10"
           >
-            <h2 className="text-3xl font-normal tracking-tight">
+            <h2 className="h-panel">
               Send a message
             </h2>
             <p className="mt-2 text-slate">

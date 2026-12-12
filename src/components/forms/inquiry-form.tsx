@@ -124,7 +124,7 @@ export function InquiryForm() {
               animate={i === step ? { opacity: 1, x: 0 } : { opacity: 0, x: dir * 40 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h2 className="text-2xl font-normal tracking-tight sm:text-3xl">{s.title}</h2>
+              <h2 className="h-panel">{s.title}</h2>
 
               {i === 0 && (
                 <div className="mt-8 grid gap-6 sm:grid-cols-2">

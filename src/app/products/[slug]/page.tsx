@@ -85,7 +85,7 @@ export default async function ProductPage({
             </Reveal>
 
             <Reveal delay={0.1} className="mt-10">
-              <h2 className="text-2xl font-normal tracking-tight">
+              <h2 className="h-panel">
                 Specification
               </h2>
               <SpecTable specs={product.specs} />
