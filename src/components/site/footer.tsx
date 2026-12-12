@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { CATEGORIES, COMPANY, NAV } from "@/data/company";
 import { Marquee } from "@/components/motion/marquee";
+import { Liquid } from "@/components/motion/liquid";
+import { FooterWordmark } from "./footer-wordmark";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-white">
+    <footer className="relative isolate overflow-hidden bg-ink text-white">
+      <Liquid className="-z-10 opacity-70" />
       <div className="selvedge-rule" />
       <div className="border-b border-white/10 py-10 text-[clamp(3rem,9vw,8rem)] font-light leading-none tracking-tight text-white/90">
         <Marquee items={["Denim fabric", "Denim garments", "Knitwear", "Made in Karachi"]} />
@@ -54,6 +57,9 @@ export function Footer() {
             <p>{COMPANY.hours}</p>
           </address>
         </div>
+      </div>
+      <div className="shell">
+        <FooterWordmark />
       </div>
       <div className="border-t border-white/10">
         <div className="shell flex flex-col justify-between gap-3 py-6 text-sm text-chambray sm:flex-row">

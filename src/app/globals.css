@@ -561,3 +561,19 @@ html[data-bar] .fab-stack { transform: translateY(-4.75rem); }
   .liquid > span { animation: none; }
   .glass-sheen::before { display: none; }
 }
+
+/* Footer wordmark: denim-to-white fill; letters lift and turn selvedge red under the pointer */
+.wordmark-letter {
+  background: linear-gradient(180deg, #ffffff 0%, var(--color-chambray) 55%, rgb(169 188 203 / 0.25) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: translate 0.6s var(--ease-out-expo), color 0.4s, filter 0.4s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wordmark-letter:hover {
+    translate: 0 -0.08em;
+    color: var(--color-selvedge);
+    filter: drop-shadow(0 0.08em 0.12em rgb(192 38 45 / 0.35));
+  }
+}
