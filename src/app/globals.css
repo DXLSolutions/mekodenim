@@ -505,6 +505,13 @@ html[data-bar] .fab-stack { transform: translateY(-4.75rem); }
     inset 0 0 0 1px rgb(255 255 255 / 0.12),
     0 20px 50px -24px rgb(0 0 0 / 0.6);
 }
+/* The site header: solid cotton once scrolled, so nothing scrolling beneath shows through as a smudge. */
+.glass-bar {
+  background: var(--color-cotton);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 var(--color-line), 0 12px 30px -24px var(--color-ink);
+}
 .glass-sheen { overflow: hidden; }
 .glass-sheen::before {
   content: "";

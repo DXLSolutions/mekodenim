@@ -58,7 +58,7 @@ export function Header() {
             ? "bg-transparent text-white"
             : flat
               ? "bg-transparent text-ink"
-              : "glass text-ink",
+              : "glass glass-bar text-ink",
         )}
         onMouseLeave={() => {
           setMega(false);
