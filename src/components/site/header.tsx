@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
 import { lockScroll } from "@/lib/scroll-lock";
 
 /** Pages whose first section is a dark banner the header can sit over. */
-const DARK_TOP = (path: string) => !path.startsWith("/admin");
+// Pages that open on a dark banner get a transparent, light header at the top. The home hero is light.
+const DARK_TOP = (path: string) => path !== "/" && !path.startsWith("/admin");
 
 export function Header() {
   const pathname = usePathname();
