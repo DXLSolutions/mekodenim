@@ -51,13 +51,9 @@ export default async function HomePage() {
         aria-hidden="true"
       >
         <Marquee
-          items={["Spinning", "Weaving", "Dyeing", "Washing", "Stitching"]}
-        />
-        <Marquee
           items={["Denim fabric", "Denim garments", "Knitwear", "Yarn"]}
           reverse
           stroke
-          className="mt-2"
         />
       </section>
 
