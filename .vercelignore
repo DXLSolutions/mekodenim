@@ -1,0 +1,6 @@
+.github
+docs
+.wrangler
+.env
+.env.*
+!.env.example
