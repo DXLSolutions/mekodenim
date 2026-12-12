@@ -4,7 +4,12 @@ const text = (min: number, max: number, label: string) =>
   z
     .string({ error: `${label} is required` })
     .trim()
-    .min(min, min <= 1 ? `${label} is required` : `${label} must be at least ${min} characters`)
+    .min(
+      min,
+      min <= 1
+        ? `${label} is required`
+        : `${label} must be at least ${min} characters`,
+    )
     .max(max, `${label} must be ${max} characters or fewer`);
 
 const optionalText = (max: number) =>
@@ -40,10 +45,23 @@ export const CONTACT_SUBJECTS = [
   "Other",
 ] as const;
 
-export const QUANTITY_OPTIONS = ["Sampling only", "Under 1,000 units / m", "1,000 – 5,000", "5,000 – 25,000", "25,000+", "Not sure yet"] as const;
-export const TIMELINE_OPTIONS = ["As soon as possible", "Within 1 month", "1 – 3 months", "3 – 6 months", "Planning ahead"] as const;
+export const QUANTITY_OPTIONS = [
+  "Sampling only",
+  "Under 1,000 units / m",
+  "1,000 – 5,000",
+  "5,000 – 25,000",
+  "25,000+",
+  "Not sure yet",
+] as const;
+export const TIMELINE_OPTIONS = [
+  "As soon as possible",
+  "Within 1 month",
+  "1 – 3 months",
+  "3 – 6 months",
+  "Planning ahead",
+] as const;
 
-export const requestItemSchema = z.object({
+const requestItemSchema = z.object({
   slug: z.string().max(80),
   name: z.string().max(120),
   code: z.string().max(40).optional(),
@@ -58,8 +76,13 @@ export const inquirySchema = z.object({
   country: text(2, 80, "Country"),
   role: optionalText(80),
   website: optionalText(200),
-  type: z.enum(INQUIRY_TYPES.map((t) => t.value) as [string, ...string[]], { error: "Choose an inquiry type" }),
-  categories: z.array(z.enum(["denim-fabric", "denim-garments", "knitwear"])).max(3).default([]),
+  type: z.enum(INQUIRY_TYPES.map((t) => t.value) as [string, ...string[]], {
+    error: "Choose an inquiry type",
+  }),
+  categories: z
+    .array(z.enum(["denim-fabric", "denim-garments", "knitwear"]))
+    .max(3)
+    .default([]),
   items: z.array(requestItemSchema).max(40).default([]),
   quantity: z.enum(QUANTITY_OPTIONS).optional(),
   timeline: z.enum(TIMELINE_OPTIONS).optional(),

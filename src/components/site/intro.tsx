@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { lockScroll } from "@/lib/scroll-lock";
 
@@ -12,7 +12,10 @@ const SEEN = "mdm-intro-seen";
 export function IntroProvider({ children }: { children: React.ReactNode }) {
   const [show, setShow] = useState(true);
   const [ready, setReady] = useState(false);
-  const [progress, setProgress] = useState(0);
+  // Progress is written straight to the DOM: no React re-render per frame.
+  const countRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const value = useMemo(() => ({ ready }), [ready]);
   const releaseRef = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -36,11 +39,13 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
     };
     releaseRef.current = release;
     const start = performance.now();
-    const duration = 2200;
+    const duration = 1400;
     let raf = 0;
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      setProgress(Math.round((1 - Math.pow(1 - t, 3)) * 100));
+      const p = (1 - Math.pow(1 - t, 3)) * 100;
+      if (countRef.current) countRef.current.textContent = String(Math.round(p));
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p / 100})`;
       if (t < 1) raf = requestAnimationFrame(tick);
       else {
         try {
@@ -57,7 +62,7 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <IntroContext.Provider value={{ ready }}>
+    <IntroContext.Provider value={value}>
       {children}
       <AnimatePresence
         onExitComplete={() => {
@@ -69,14 +74,18 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
           <motion.div
             key="intro"
             aria-hidden="true"
-            className="intro fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-ink text-white"
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-            style={{ clipPath: "inset(0 0 0% 0)" }}
+            className="intro fixed inset-0 z-200 flex items-center justify-center overflow-hidden bg-ink text-white"
+            exit={{ y: "-100%" }}
+            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            style={{ willChange: "transform" }}
           >
             <div className="twill absolute inset-0" />
             {/* Warp threads drawing down the screen */}
-            <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <svg
+              className="absolute inset-0 h-full w-full"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
               {Array.from({ length: 14 }, (_, i) => (
                 <motion.line
                   key={i}
@@ -89,7 +98,11 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
                   strokeWidth="0.08"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.3, delay: i * 0.05, ease: "easeInOut" }}
+                  transition={{
+                    duration: 0.9,
+                    delay: i * 0.03,
+                    ease: "easeInOut",
+                  }}
                 />
               ))}
             </svg>
@@ -102,7 +115,11 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
                     className="text-[clamp(4.5rem,15vw,10rem)] font-light leading-none tracking-[0.14em]"
                     initial={{ y: "110%" }}
                     animate={{ y: 0 }}
-                    transition={{ duration: 0.9, delay: 0.2 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.1 + i * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                   >
                     {l}
                   </motion.span>
@@ -112,7 +129,7 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
                 className="mt-3 text-lg font-light text-chambray"
                 initial={{ opacity: 0, letterSpacing: "0em" }}
                 animate={{ opacity: 1, letterSpacing: "0.32em" }}
-                transition={{ duration: 1.2, delay: 0.7 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
               >
                 Meko Denim Mills
               </motion.p>
@@ -121,10 +138,16 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
             <div className="absolute inset-x-6 bottom-10 sm:inset-x-14">
               <div className="mb-3 flex items-end justify-between text-sm text-chambray">
                 <span>Innovating textiles with technology</span>
-                <span className="text-3xl font-light tabular-nums text-white">{progress}</span>
+                <span ref={countRef} className="text-3xl font-light tabular-nums text-white">
+                  0
+                </span>
               </div>
               <div className="h-1 overflow-hidden rounded bg-white/10">
-                <div className="selvedge-rule h-1" style={{ width: `${progress}%` }} />
+                <div
+                  ref={barRef}
+                  className="selvedge-rule h-1 origin-left"
+                  style={{ transform: "scaleX(0)" }}
+                />
               </div>
             </div>
           </motion.div>

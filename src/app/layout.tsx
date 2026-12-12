@@ -11,12 +11,17 @@ import { FloatingActions } from "@/components/site/floating-actions";
 import { SITE_URL } from "@/lib/utils";
 import "./globals.css";
 
-const jost = Jost({ subsets: ["latin"], variable: "--font-jost", weight: ["300", "400", "500", "600"], display: "swap" });
+const jost = Jost({
+  subsets: ["latin"],
+  variable: "--font-jost",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Meko Denim Mills — Denim fabric, denim garments & knitwear from Karachi",
+    default:
+      "Meko Denim Mills — Denim fabric, denim garments & knitwear from Karachi",
     template: "%s — Meko Denim Mills",
   },
   description:
@@ -31,7 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={jost.variable}>
       <body className="flex min-h-screen flex-col">
-        <a href="#main" className="sr-only z-[300] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a
+          href="#main"
+          className="sr-only z-300 rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
           Skip to content
         </a>
         <RequestListProvider>
@@ -44,7 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <RequestDrawer />
             <FloatingActions />
             <SmoothScroll />
-            <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 14, fontFamily: "var(--font-jost)" } }} />
+            <Toaster
+              position="bottom-center"
+              toastOptions={{
+                style: { borderRadius: 14, fontFamily: "var(--font-jost)" },
+              }}
+            />
           </IntroProvider>
         </RequestListProvider>
       </body>

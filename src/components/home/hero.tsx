@@ -36,7 +36,7 @@ export function Hero() {
       }}
     >
       <motion.div className="absolute inset-0 -z-20" style={{ y: imgY }}>
-        <motion.div className="absolute inset-0" initial={{ scale: 1.25, opacity: 0 }} animate={ready ? { scale: 1.04, opacity: 1 } : undefined} transition={{ duration: 2.2, ease }}>
+        <motion.div className="absolute inset-0" initial={{ scale: 1.18 }} animate={ready ? { scale: 1.04 } : undefined} transition={{ duration: 2.2, ease }}>
           <Image src={HERO_IMAGE} alt="Close-up of indigo denim twill" fill priority sizes="100vw" className="object-cover" />
         </motion.div>
       </motion.div>
@@ -57,13 +57,13 @@ export function Hero() {
             </h1>
             <motion.p
               className="mt-8 max-w-[50ch] text-lg leading-relaxed text-white/85 sm:text-xl"
-              initial={{ opacity: 0, y: 24 }}
-              animate={ready ? { opacity: 1, y: 0 } : undefined}
+              initial={{ y: 24 }}
+              animate={ready ? { y: 0 } : undefined}
               transition={{ duration: 0.9, delay: 0.7, ease }}
             >
               Premium denim fabric, denim garments and knitwear for global brands, spun, woven, washed and stitched under one group.
             </motion.p>
-            <motion.div className="mt-10 grid gap-3 sm:flex sm:flex-wrap" initial={{ opacity: 0, y: 24 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.9, delay: 0.85, ease }}>
+            <motion.div className="mt-10 grid gap-3 sm:flex sm:flex-wrap" initial={{ y: 24 }} animate={ready ? { y: 0 } : undefined} transition={{ duration: 0.9, delay: 0.85, ease }}>
               <Magnetic>
                 <Link href="/catalog" className="btn btn-light group w-full sm:w-auto">
                   Explore the catalog
@@ -78,7 +78,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <motion.div className="hidden md:block" initial={{ opacity: 0, y: 40 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 1, delay: 1, ease }}>
+          <motion.div className="hidden md:block" initial={{ opacity: 0, y: 40 }} animate={ready ? { y: 0 } : undefined} transition={{ duration: 1, delay: 1, ease }}>
             <ProcessTicker />
           </motion.div>
         </div>

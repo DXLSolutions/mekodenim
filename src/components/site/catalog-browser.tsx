@@ -57,7 +57,7 @@ export function CatalogBrowser({ initialCategory = "all" }: { initialCategory?: 
         Showing {results.length} {results.length === 1 ? "article" : "articles"}
       </p>
 
-      <motion.div layout className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {results.map((p, i) => (
             <motion.div

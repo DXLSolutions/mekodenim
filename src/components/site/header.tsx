@@ -70,7 +70,7 @@ export function Header() {
         </div>
 
         <div className={cn("shell flex items-center justify-between gap-6 transition-[height] duration-500", scrolled ? "h-16 sm:h-[68px]" : "h-[72px] sm:h-[80px]")}>
-          <Link href="/" className="flex items-center gap-3" aria-label="Meko Denim Mills, home">
+          <Link href="/" className="flex items-center gap-3" title="Meko Denim Mills home">
             <span className="text-2xl font-medium tracking-[0.14em]">MDM</span>
             <span className="hidden border-l border-current/30 pl-3 text-[0.7rem] leading-tight opacity-80 sm:block">
               Meko Denim
@@ -191,9 +191,9 @@ export function Header() {
         {mobile && (
           <motion.div
             className="fixed inset-0 z-40 flex flex-col bg-ink pt-24 text-white sm:pt-[120px] lg:hidden"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            initial={{ y: "-100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "-100%" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           >
             <nav data-lenis-prevent className="shell flex flex-1 flex-col overflow-y-auto" aria-label="Mobile">

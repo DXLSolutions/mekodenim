@@ -72,15 +72,15 @@ export function PageHero({
         {lede && (
           <motion.p
             className="mt-7 max-w-[58ch] text-lg leading-relaxed text-white/85"
-            initial={{ opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : undefined}
+            initial={{ y: 18 }}
+            animate={ready ? { y: 0 } : undefined}
             transition={{ duration: 0.8, delay: 0.45, ease }}
           >
             {lede}
           </motion.p>
         )}
         {children && (
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.8, delay: 0.6, ease }} className="mt-9">
+          <motion.div initial={{ y: 18 }} animate={ready ? { y: 0 } : undefined} transition={{ duration: 0.8, delay: 0.6, ease }} className="mt-9">
             {children}
           </motion.div>
         )}

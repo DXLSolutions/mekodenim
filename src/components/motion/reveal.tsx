@@ -10,7 +10,13 @@ type Props = {
   as?: "div" | "li" | "section" | "article";
 };
 
-export function Reveal({ children, className, delay = 0, y = 32, as = "div" }: Props) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 32,
+  as = "div",
+}: Props) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
   return (
@@ -27,17 +33,36 @@ export function Reveal({ children, className, delay = 0, y = 32, as = "div" }: P
 }
 
 /** Splits a heading into words that rise from a mask. */
-export function WordRise({ text, className, delay = 0, play = true }: { text: string; className?: string; delay?: number; play?: boolean }) {
+export function WordRise({
+  text,
+  className,
+  delay = 0,
+  play = true,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  play?: boolean;
+}) {
   const reduce = useReducedMotion();
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       {text.split(" ").map((w, i) => (
-        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+        <span
+          key={i}
+          aria-hidden="true"
+          className="inline-block overflow-hidden pb-[0.1em] align-bottom"
+        >
           <motion.span
             className="inline-block"
             initial={reduce ? false : { y: "105%" }}
             animate={play ? { y: 0 } : undefined}
-            transition={{ duration: 1, delay: delay + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
+            transition={{
+              duration: 1,
+              delay: delay + i * 0.07,
+              ease: [0.16, 1, 0.3, 1],
+            }}
           >
             {w}
             {"\u00a0"}
