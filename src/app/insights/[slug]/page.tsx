@@ -64,7 +64,7 @@ export default async function InsightPage({
                 <Link
                   key={o.slug}
                   href={`/insights/${o.slug}`}
-                  className="rounded-[24px] border border-line p-6 transition-colors hover:border-ink"
+                  className="rounded-3xl border border-line p-6 transition-colors hover:border-ink"
                 >
                   <p className="text-sm text-indigo">Read next</p>
                   <p className="mt-2 text-lg font-medium leading-snug">
