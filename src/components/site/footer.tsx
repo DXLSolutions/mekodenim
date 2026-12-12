@@ -17,7 +17,7 @@ export function Footer() {
       <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="group inline-flex rounded-xl" title="Meko Denim Mills home">
-            <Logo size="lg" compact />
+            <Logo size="lg" />
           </Link>
           <p className="mt-4 max-w-[34ch] text-chambray">{COMPANY.legalName}. A B2B textile manufacturer within the Mekotex Group.</p>
           <Link href="/inquiry" className="btn btn-red mt-6">

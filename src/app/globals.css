@@ -655,10 +655,13 @@ html.js .reveal:not([data-shown]) {
   .ico-slide { transition: transform 0.4s var(--ease-out-expo); }
   .group:is(:hover, :focus-visible) .ico-slide { transform: translateX(4px); }
 
-  /* Logo: the twill lines slide along the weave */
-  .logo-twill { transition: transform 0.7s var(--ease-out-expo); }
-  .group:is(:hover, :focus-visible) .logo-twill { transform: translate(5px, -7.5px); }
+  /* Logo: hovering the lockup re-sews the M, and the needle lands at the end */
+  .logo-thread { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .group:is(:hover, :focus-visible) .logo-thread { animation: logo-sew 0.9s var(--ease-out-expo); }
+  .group:is(:hover, :focus-visible) .logo-needle { animation: logo-needle 0.9s var(--ease-out-expo); transform-box: fill-box; transform-origin: center; }
 }
+@keyframes logo-sew { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes logo-needle { 0%, 60% { transform: scale(0); } 80% { transform: scale(1.35); } 100% { transform: scale(1); } }
 @keyframes ico-ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-16deg); } 40% { transform: rotate(13deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
 @keyframes ico-bob { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } 70% { transform: translateY(1px); } }
 @keyframes ico-pin { 0% { transform: translateY(0); } 35% { transform: translateY(-4px); } 65% { transform: translateY(1px); } 100% { transform: translateY(0); } }

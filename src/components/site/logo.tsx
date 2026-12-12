@@ -1,41 +1,42 @@
 import { cn } from "@/lib/utils";
 
+/** The M as one continuous thread, with a topstitch running inside it and a needle point at the end. */
+export const MARK_THREAD = "M5 34 V12.5 C5 7.2 9.4 6.2 12.4 10.4 L20 21.2 L27.6 10.4 C30.6 6.2 35 7.2 35 12.5 V34";
+export const MARK_STITCH = "M10 34 V16 L20 30 L30 16 V34";
+
 /**
- * The MDM lockup: a twill mark (three diagonal warp lines on a selvedge edge) beside the MDM
- * wordmark and "Meko Denim Mills". Draws in currentColor so it sits on light and dark headers.
- * To use an official logo file later, replace the contents of this component only.
+ * Meko Denim Mills lockup: the stitched M beside the name. Draws in currentColor, so it reads on
+ * light and dark grounds; the needle point is always selvedge red. Hovering the parent .group
+ * re-sews the thread. To use an official logo file later, replace this component only.
  */
-export function Logo({ className, compact = false, size = "md" }: { className?: string; compact?: boolean; size?: "md" | "lg" }) {
+export function Logo({ className, size = "md" }: { className?: string; size?: "md" | "lg" }) {
   const lg = size === "lg";
   return (
-    <span className={cn("logo inline-flex items-center gap-3", className)}>
-      <LogoMark className={lg ? "h-11 w-11" : "h-9 w-9"} />
-      <span className={cn("font-medium leading-none tracking-[0.14em]", lg ? "text-3xl" : "text-2xl")}>MDM</span>
-      {!compact && (
-        <span className="hidden border-l border-current/30 pl-3 text-[0.7rem] leading-tight opacity-80 sm:block">
-          Meko Denim
-          <br />
-          Mills
-        </span>
-      )}
+    <span className={cn("inline-flex items-center", lg ? "gap-3.5" : "gap-3", className)}>
+      <LogoMark className={lg ? "h-12 w-12" : "h-10 w-10"} />
+      <span className="flex flex-col leading-none">
+        <span className={cn("font-medium tracking-[-0.02em]", lg ? "text-[1.65rem]" : "text-[1.3rem]")}>Meko Denim</span>
+        <span className={cn("mt-1 font-normal tracking-[0.02em] opacity-70", lg ? "text-base" : "text-[0.8rem]")}>Mills</span>
+      </span>
     </span>
   );
 }
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={cn("logo-mark shrink-0", className)} aria-hidden="true">
-      <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <clipPath id="logo-clip">
-        <rect x="3" y="3" width="34" height="27" rx="9" />
-      </clipPath>
-      <g clipPath="url(#logo-clip)" className="logo-twill">
-        {[-12, -2, 8, 18, 28].map((x) => (
-          <line key={x} x1={x} y1="34" x2={x + 20} y2="4" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        ))}
-      </g>
-      {/* The selvedge: a red edge line along the bottom of the cloth */}
-      <line x1="9" y1="31.5" x2="31" y2="31.5" stroke="var(--color-selvedge)" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 3" />
+    <svg viewBox="0 0 40 40" className={cn("shrink-0 overflow-visible", className)} aria-hidden="true">
+      <path
+        d={MARK_THREAD}
+        pathLength={1}
+        className="logo-thread"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d={MARK_STITCH} fill="none" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2.4 2.2" strokeLinecap="round" opacity="0.7" />
+      <circle cx="35" cy="34" r="2.9" fill="var(--color-selvedge)" className="logo-needle" />
     </svg>
   );
 }

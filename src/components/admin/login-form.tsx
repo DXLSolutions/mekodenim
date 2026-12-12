@@ -9,7 +9,7 @@ export function LoginForm() {
   const pathname = usePathname();
   const [state, action, pending] = useActionState<{ error?: string }, FormData>(login, {});
   return (
-    <form action={action} className="mx-auto max-w-md rounded-[32px] border border-line bg-white p-10 shadow-xl">
+    <form action={action} className="mx-auto max-w-md rounded-4xl border border-line bg-white p-10 shadow-xl">
       <input type="hidden" name="next" value={pathname} />
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-white">
         <Lock className="h-6 w-6" aria-hidden="true" />
