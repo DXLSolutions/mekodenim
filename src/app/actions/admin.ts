@@ -26,7 +26,8 @@ export async function login(_prev: { error?: string }, formData: FormData): Prom
     path: "/admin",
     maxAge: session.maxAge,
   });
-  redirect("/admin");
+  const next = String(formData.get("next") ?? "");
+  redirect(next === "/admin/catalog" ? next : "/admin");
 }
 
 export async function logout() {

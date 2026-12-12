@@ -78,3 +78,30 @@ model ContactMessage {
   @@index([status])
   @@index([ipHash, createdAt])
 }
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+}
+
+// Catalog articles, managed from /admin/catalog. Categories are the three fixed lines in src/data/company.ts.
+model Product {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  code         String        @unique
+  name         String
+  category     String
+  summary      String
+  description  String
+  applications String
+  image        String
+  alt          String
+  specs        Json // [{ label, value }]; the article code row is added when read
+  status       ProductStatus @default(PUBLISHED)
+  featured     Boolean       @default(false)
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status, category, sortOrder])
+}

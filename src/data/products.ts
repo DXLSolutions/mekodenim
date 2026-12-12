@@ -15,6 +15,7 @@ export type Product = {
   applications: string;
 };
 
+/** Launch catalog: seeded into the database and served when the database is not connected. */
 export const PRODUCTS: Product[] = [
   {
     slug: "deep-indigo-rigid-denim",
@@ -24,7 +25,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Denim Fabric",
     image: `${IMG}/6148ac47c98a587c67ce83475df958dc_generated_image.png`,
     alt: "Folded roll of deep indigo denim fabric showing twill texture and a white selvedge edge",
-    summary: "A rigid 3x1 twill in deep indigo, built for jeans that hold their shape.",
+    summary:
+      "A rigid 3x1 twill in deep indigo, built for jeans that hold their shape.",
     description:
       "A densely woven rigid denim with a clear diagonal twill line and a deep indigo face. The fabric is intended for five-pocket constructions where a crisp, structured break-in is wanted rather than stretch recovery.",
     highlights: [
@@ -49,7 +51,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Denim Fabric",
     image: `${IMG}/e599ea5387fa0ad89cd994bd96467a0e_generated_image.png`,
     alt: "Close-up of black stretch denim showing a tight diagonal twill weave",
-    summary: "A jet-black stretch denim with a tight weave and a clean surface.",
+    summary:
+      "A jet-black stretch denim with a tight weave and a clean surface.",
     description:
       "A compact twill with a small elastane content for comfort through the seat and thigh. The shade is dyed jet black and stays deep through washing, which suits slim and tapered blocks.",
     highlights: [
@@ -74,7 +77,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Denim Fabric",
     image: `${IMG}/3535765af4e473ad5d2e9a8f504684dd_generated_image.png`,
     alt: "Folded selvedge denim showing the clean white edge with a fine red line",
-    summary: "A narrow-loom selvedge denim with a clean edge and an unsanforized hand.",
+    summary:
+      "A narrow-loom selvedge denim with a clean edge and an unsanforized hand.",
     description:
       "Woven on a narrow loom with a finished selvedge edge, so the outseam can be left raw. Supplied unsanforized for buyers who plan their own shrink and wash development.",
     highlights: [
@@ -99,7 +103,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Denim Garments",
     image: `${IMG}/dfc20095edac5206d943673f64594e3b_generated_image.png`,
     alt: "Dark indigo straight-leg jeans folded neatly with brass rivets and a leather patch",
-    summary: "A mid-rise straight leg in dark indigo rinse, built on a classic five-pocket block.",
+    summary:
+      "A mid-rise straight leg in dark indigo rinse, built on a classic five-pocket block.",
     description:
       "A straightforward straight-leg jean with a mid rise, copper rivets and a leather patch. The dark indigo rinse keeps the surface clean for retail presentation, with room to develop a wash programme.",
     highlights: [
@@ -124,7 +129,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Denim Garments",
     image: `${IMG}/e1aa0f2bcbf1f29cc21694776028f9e5_generated_image.png`,
     alt: "Mid-indigo denim jacket folded with the collar and copper buttons showing",
-    summary: "A regular-fit trucker jacket in mid indigo, with copper buttons and chest pockets.",
+    summary:
+      "A regular-fit trucker jacket in mid indigo, with copper buttons and chest pockets.",
     description:
       "A regular-fit jacket with a button front, two chest pockets and adjustable waist tabs. The mid indigo wash reads as a finished garment, and the panel layout leaves room for embroidery or patch work.",
     highlights: [
@@ -149,7 +155,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Denim Garments",
     image: `${IMG}/79cfd9fe0ba739d1438b57c21c5e6805_generated_image.png`,
     alt: "Light-wash relaxed tapered jeans folded at the waistband on an off-white surface",
-    summary: "A relaxed seat and thigh with a tapered leg, in a soft light stone wash.",
+    summary:
+      "A relaxed seat and thigh with a tapered leg, in a soft light stone wash.",
     description:
       "A comfort-led block with a little stretch, a relaxed seat and a leg that tapers toward the hem. The light stone wash gives a soft, worn-in surface straight off the line.",
     highlights: [
@@ -174,7 +181,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Knitwear",
     image: `${IMG}/aea1a709377611244b1d995d24031769_generated_image.png`,
     alt: "Close-up of off-white cotton jersey knit fabric showing fine loops and soft drape",
-    summary: "A fine single jersey in combed cotton with a clean, even surface.",
+    summary:
+      "A fine single jersey in combed cotton with a clean, even surface.",
     description:
       "A single jersey knitted from combed cotton, with a smooth face and a soft hand. It is a base fabric for crew-neck tees and lightweight layering, and takes piece dyeing and print well.",
     highlights: [
@@ -199,7 +207,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Knitwear",
     image: `${IMG}/75a78af624940c244432208a8a2e864d_generated_image.png`,
     alt: "Heather grey fleece hoodie folded with drawcords and ribbed cuffs visible",
-    summary: "A 320 gsm brushed fleece hoodie with ribbed cuffs and a kangaroo pocket.",
+    summary:
+      "A 320 gsm brushed fleece hoodie with ribbed cuffs and a kangaroo pocket.",
     description:
       "A heavier fleece with a brushed inside face, cut as a relaxed hoodie with a double-layer hood, ribbed cuffs and hem. The heather grey is a stock shade and the body takes screen print and embroidery.",
     highlights: [
@@ -224,7 +233,8 @@ export const PRODUCTS: Product[] = [
     categoryName: "Knitwear",
     image: `${IMG}/4c01268aec76d01c0251c620d8e4fef2_generated_image.png`,
     alt: "Cream rib-knit sweater folded with a rolled collar and clear vertical rib structure",
-    summary: "A cotton-wool rib knit with a rolled collar and a clean vertical structure.",
+    summary:
+      "A cotton-wool rib knit with a rolled collar and a clean vertical structure.",
     description:
       "A 12-gauge rib knit blending cotton and wool, worked to a firm hand with a visible vertical rib. It is intended for crew-neck sweaters and heavier cardigans where shape retention matters.",
     highlights: [
@@ -242,8 +252,3 @@ export const PRODUCTS: Product[] = [
     applications: "Sweaters, cardigans, autumn ranges",
   },
 ];
-
-export const getProduct = (slug: string) => PRODUCTS.find((product) => product.slug === slug);
-
-export const getProductsByCategory = (categorySlug: string) =>
-  PRODUCTS.filter((product) => product.category === categorySlug);

@@ -4,21 +4,42 @@ import { PageHero } from "@/components/site/page-hero";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { COMPANY } from "@/data/company";
 
-export const metadata: Metadata = { title: "Request a quote", description: "Send a quote or sample request to Meko Denim Mills in three short steps." };
+export const metadata: Metadata = {
+  title: "Request a quote",
+  description:
+    "Send a quote or sample request to Meko Denim Mills in three short steps.",
+};
 
 const NEXT = [
-  { icon: Clock3, title: "Reply within one business day", text: "A merchandiser reviews your requirement and replies by email." },
-  { icon: PackageSearch, title: "Sampling options", text: "We suggest constructions and arrange swatches or garment samples." },
-  { icon: FileText, title: "Written quotation", text: "Pricing, minimums and lead time, confirmed against your specification." },
+  {
+    icon: Clock3,
+    title: "Reply within one business day",
+    text: "A merchandiser reviews your requirement and replies by email.",
+  },
+  {
+    icon: PackageSearch,
+    title: "Sampling options",
+    text: "We suggest constructions and arrange swatches or garment samples.",
+  },
+  {
+    icon: FileText,
+    title: "Written quotation",
+    text: "Pricing, minimums and lead time, confirmed against your specification.",
+  },
 ];
 
 export default function InquiryPage() {
   return (
     <>
-      <PageHero kicker="Request a quote" title="Three steps to a quotation." lede="Tell us who you are and what you are developing. Articles from your request list are included automatically." crumbs={[{ label: "Request a quote" }]} />
+      <PageHero
+        kicker="Request a quote"
+        title="Three steps to a quotation."
+        lede="Tell us who you are and what you are developing. Articles from your request list are included automatically."
+        crumbs={[{ label: "Request a quote" }]}
+      />
       <section className="bg-cotton py-16 sm:py-24">
         <div className="shell grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-14">
-          <div className="rounded-[32px] bg-white p-6 shadow-[0_30px_80px_-50px_rgb(2_38_54/0.5)] sm:p-10">
+          <div className="rounded-4xl bg-white p-6 shadow-[0_30px_80px_-50px_rgb(2_38_54/0.5)] sm:p-10">
             <InquiryForm />
           </div>
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
@@ -27,7 +48,9 @@ export default function InquiryPage() {
               <ol className="mt-6 space-y-6">
                 {NEXT.map((n, i) => (
                   <li key={n.title} className="group flex gap-4">
-                    <span className="icon-pop flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-chambray group-hover:bg-selvedge group-hover:text-white">{i + 1}</span>
+                    <span className="icon-pop flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-chambray group-hover:bg-selvedge group-hover:text-white">
+                      {i + 1}
+                    </span>
                     <div>
                       <p className="font-medium">{n.title}</p>
                       <p className="mt-1 text-white/75">{n.text}</p>
@@ -38,8 +61,17 @@ export default function InquiryPage() {
             </div>
             <div className="rounded-[28px] bg-white p-8">
               <p className="font-medium">Prefer to talk?</p>
-              <p className="mt-1 text-slate">Call or WhatsApp {COMPANY.phone}, {COMPANY.hours}.</p>
-              <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-5 w-full">Open WhatsApp</a>
+              <p className="mt-1 text-slate">
+                Call or WhatsApp {COMPANY.phone}, {COMPANY.hours}.
+              </p>
+              <a
+                href={COMPANY.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ink mt-5 w-full"
+              >
+                Open WhatsApp
+              </a>
             </div>
           </aside>
         </div>

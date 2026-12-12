@@ -25,6 +25,18 @@ Next.js 16 (App Router, Cache Components) · Tailwind CSS 4 · Motion · Prisma 
 | `src/components/forms/*`         | Contact form and 3-step inquiry form                                                                                            |
 | `prisma/schema.prisma`           | Database schema                                                                                                                 |
 
+## Managing the catalog
+
+Sign in at `/admin`, then open the **Catalog** tab (`/admin/catalog`).
+
+- **Add product**: name, code, category, summary, description, typical use, specification rows (drag to reorder) and a photo (JPG, PNG, WebP or AVIF, up to 4 MB, uploaded to Supabase Storage).
+- **Live / Draft**: drafts are hidden from the site. The eye button in the list switches a product between the two.
+- **Star**: featured products fill the home page selection (up to six, alternating categories).
+- **Position**: lower numbers come first in the catalog.
+- Saving updates the site immediately; no redeploy is needed.
+
+Categories (Denim Fabric, Denim Garments, Knitwear) are fixed in `src/data/company.ts`. `src/data/products.ts` holds the launch catalog, which the `20261212120000_catalog` migration seeds and the site falls back to if the database is not connected.
+
 ## Content still to verify with MDM
 
 Certificate records, sustainability figures and product specifications are demo values and are labelled as such on the site. Imagery is illustrative.

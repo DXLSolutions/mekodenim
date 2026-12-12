@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "motion/react";
 import { Search, SearchX, X } from "lucide-react";
-import { PRODUCTS } from "@/data/products";
+import type { Product } from "@/data/products";
 import { CATEGORIES } from "@/data/company";
 import { ProductCard } from "./product-card";
 import { cn } from "@/lib/utils";
@@ -31,8 +31,10 @@ function Count({ value }: { value: number }) {
 }
 
 export function CatalogBrowser({
+  products,
   initialCategory = "all",
 }: {
+  products: Product[];
   initialCategory?: string;
 }) {
   const [cat, setCat] = useState(initialCategory);
@@ -53,7 +55,7 @@ export function CatalogBrowser({
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return PRODUCTS.filter(
+    return products.filter(
       (p) =>
         (cat === "all" || p.category === cat) &&
         (!term ||
@@ -62,7 +64,7 @@ export function CatalogBrowser({
             .toLowerCase()
             .includes(term)),
     );
-  }, [cat, q]);
+  }, [cat, q, products]);
 
   const tabs = [{ slug: "all", name: "All articles" }, ...CATEGORIES];
 
@@ -77,8 +79,8 @@ export function CatalogBrowser({
           {tabs.map((t) => {
             const count =
               t.slug === "all"
-                ? PRODUCTS.length
-                : PRODUCTS.filter((p) => p.category === t.slug).length;
+                ? products.length
+                : products.filter((p) => p.category === t.slug).length;
             const active = cat === t.slug;
             return (
               <motion.button
