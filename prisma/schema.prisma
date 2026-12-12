@@ -1,0 +1,80 @@
+// Meko Denim Mills: inquiries and contact messages, stored in Supabase Postgres.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SubmissionStatus {
+  NEW
+  IN_REVIEW
+  QUOTED
+  CLOSED
+  SPAM
+}
+
+enum InquiryType {
+  FABRIC_SOURCING
+  GARMENT_PROGRAMME
+  KNITWEAR_PROGRAMME
+  SAMPLING
+  GENERAL
+}
+
+model Inquiry {
+  id          String           @id @default(cuid())
+  reference   String           @unique
+  status      SubmissionStatus @default(NEW)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  name        String
+  company     String
+  email       String
+  phone       String?
+  country     String
+  role        String?
+  website     String?
+
+  type        InquiryType
+  categories  String[]
+  items       Json             @default("[]")
+  quantity    String?
+  timeline    String?
+  message     String           @db.Text
+
+  consent     Boolean          @default(false)
+  ipHash      String?
+  userAgent   String?
+  notes       String?          @db.Text
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([ipHash, createdAt])
+}
+
+model ContactMessage {
+  id        String           @id @default(cuid())
+  reference String           @unique
+  status    SubmissionStatus @default(NEW)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  name      String
+  email     String
+  company   String?
+  phone     String?
+  subject   String
+  message   String           @db.Text
+
+  ipHash    String?
+  userAgent String?
+  notes     String?          @db.Text
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([ipHash, createdAt])
+}

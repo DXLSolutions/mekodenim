@@ -1,0 +1,135 @@
+"use client";
+
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { lockScroll } from "@/lib/scroll-lock";
+
+const IntroContext = createContext({ ready: true });
+export const useIntro = () => useContext(IntroContext);
+
+const SEEN = "mdm-intro-seen";
+
+export function IntroProvider({ children }: { children: React.ReactNode }) {
+  const [show, setShow] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const releaseRef = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN) === "1";
+    } catch {}
+    if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- skip intro on repeat visits
+      setShow(false);
+      setReady(true);
+      return;
+    }
+    lockScroll(true);
+    let released = false;
+    const release = () => {
+      if (!released) {
+        released = true;
+        lockScroll(false);
+      }
+    };
+    releaseRef.current = release;
+    const start = performance.now();
+    const duration = 2200;
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      setProgress(Math.round((1 - Math.pow(1 - t, 3)) * 100));
+      if (t < 1) raf = requestAnimationFrame(tick);
+      else {
+        try {
+          sessionStorage.setItem(SEEN, "1");
+        } catch {}
+        setShow(false);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      release();
+    };
+  }, []);
+
+  return (
+    <IntroContext.Provider value={{ ready }}>
+      {children}
+      <AnimatePresence
+        onExitComplete={() => {
+          releaseRef.current();
+          setReady(true);
+        }}
+      >
+        {show && (
+          <motion.div
+            key="intro"
+            aria-hidden="true"
+            className="intro fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-ink text-white"
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            style={{ clipPath: "inset(0 0 0% 0)" }}
+          >
+            <div className="twill absolute inset-0" />
+            {/* Warp threads drawing down the screen */}
+            <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              {Array.from({ length: 14 }, (_, i) => (
+                <motion.line
+                  key={i}
+                  x1={4 + i * 7}
+                  x2={4 + i * 7}
+                  y1="0"
+                  y2="100"
+                  stroke={i % 5 === 2 ? "#c0262d" : "#a9bccb"}
+                  strokeOpacity={i % 5 === 2 ? 0.6 : 0.18}
+                  strokeWidth="0.08"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1.3, delay: i * 0.05, ease: "easeInOut" }}
+                />
+              ))}
+            </svg>
+
+            <div className="relative text-center">
+              <div className="flex justify-center overflow-hidden">
+                {"MDM".split("").map((l, i) => (
+                  <motion.span
+                    key={i}
+                    className="text-[clamp(4.5rem,15vw,10rem)] font-light leading-none tracking-[0.14em]"
+                    initial={{ y: "110%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.9, delay: 0.2 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    {l}
+                  </motion.span>
+                ))}
+              </div>
+              <motion.p
+                className="mt-3 text-lg font-light text-chambray"
+                initial={{ opacity: 0, letterSpacing: "0em" }}
+                animate={{ opacity: 1, letterSpacing: "0.32em" }}
+                transition={{ duration: 1.2, delay: 0.7 }}
+              >
+                Meko Denim Mills
+              </motion.p>
+            </div>
+
+            <div className="absolute inset-x-6 bottom-10 sm:inset-x-14">
+              <div className="mb-3 flex items-end justify-between text-sm text-chambray">
+                <span>Innovating textiles with technology</span>
+                <span className="text-3xl font-light tabular-nums text-white">{progress}</span>
+              </div>
+              <div className="h-1 overflow-hidden rounded bg-white/10">
+                <div className="selvedge-rule h-1" style={{ width: `${progress}%` }} />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </IntroContext.Provider>
+  );
+}

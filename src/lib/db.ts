@@ -1,0 +1,25 @@
+import "server-only";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@/generated/prisma/client";
+
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+
+function createClient() {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error(
+      "DATABASE_URL is not set. Copy .env.example to .env and add your Supabase connection strings.",
+    );
+  }
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+}
+
+export function db() {
+  if (!globalForPrisma.prisma) globalForPrisma.prisma = createClient();
+  return globalForPrisma.prisma;
+}
+
+export function isDatabaseConfigured() {
+  const url = process.env.DATABASE_URL ?? "";
+  return url.length > 0 && !url.includes("<project-ref>");
+}

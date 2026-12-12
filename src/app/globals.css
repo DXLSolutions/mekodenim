@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #022636;
+  --color-ink-2: #053b54;
+  --color-indigo: #1e4e6e;
+  --color-chambray: #a9bccb;
+  --color-mist: #e4ebf0;
+  --color-cotton: #f6f5ed;
+  --color-selvedge: #c0262d;
+  --color-slate: #3f4d58;
+  --color-line: #d5dde3;
+  --color-success: #1e6b4b;
+
+  --font-sans: var(--font-jost), "Avenir Next", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-selvedge);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1360px;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) { .shell { padding-inline: 2rem; } }
+  @media (min-width: 1024px) { .shell { padding-inline: 3rem; } }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-indigo);
+  }
+  .kicker::before {
+    content: "";
+    width: 28px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-selvedge) 0 60%, #fff 60% 70%, var(--color-selvedge) 70%);
+    border-radius: 2px;
+  }
+  .kicker-light { color: var(--color-chambray); }
+
+  .display {
+    font-weight: 300;
+    font-size: clamp(2.75rem, 7.2vw, 7rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .title {
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  .lede {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--color-slate);
+    max-width: 60ch;
+  }
+
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    padding: 0 1.75rem;
+    font-size: 0.975rem;
+    font-weight: 500;
+    transition: color 0.35s, background-color 0.35s, border-color 0.35s, transform 0.2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(102%);
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .btn:hover::after { transform: translateY(0); }
+  .btn:disabled { opacity: 0.55; pointer-events: none; }
+
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink::after { background: var(--color-indigo); }
+  .btn-light { background: #fff; color: var(--color-ink); }
+  .btn-light::after { background: var(--color-chambray); }
+  .btn-red { background: var(--color-selvedge); color: #fff; }
+  .btn-red::after { background: #9e1d23; }
+  .btn-ghost { border: 1.5px solid currentColor; }
+  .btn-ghost::after { background: currentColor; opacity: 0.1; }
+
+  .link-u {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.4s var(--ease-out-expo);
+    padding-bottom: 2px;
+  }
+  .link-u:hover { background-size: 100% 1.5px; }
+
+  .selvedge-rule {
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--color-selvedge) 0 22px, #fff 22px 26px);
+  }
+
+  .field-label { display: block; font-size: 0.9rem; font-weight: 500; color: var(--color-ink); margin-bottom: 0.45rem; }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-line);
+    background: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field::placeholder { color: #7a8893; }
+  .field:hover { border-color: #b4c2cc; }
+  .field:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 4px rgb(2 38 54 / 0.1); }
+  .field[aria-invalid="true"] { border-color: var(--color-selvedge); box-shadow: 0 0 0 4px rgb(192 38 45 / 0.1); }
+  .field-error { margin-top: 0.4rem; font-size: 0.85rem; color: var(--color-selvedge); }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23022636' stroke-width='2'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Twill: 3/1 diagonal weave drawn in CSS, used as texture on dark panels */
+.twill {
+  background-image: repeating-linear-gradient(-63deg, rgb(169 188 203 / 0.09) 0 2px, transparent 2px 7px);
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(169 188 203 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(169 188 203 / 0.1) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee-reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+.text-stroke { color: transparent; -webkit-text-stroke: 1.2px var(--color-ink); }
+
+.pulse { animation: pulse 2s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(192 38 45 / 0.55); } 100% { box-shadow: 0 0 0 12px rgb(192 38 45 / 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* If scripts never run, the intro still gets out of the way. */
+.intro { animation: intro-failsafe 0s linear 6s forwards; }
+@keyframes intro-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+/* `hover-fine:` applies only where a real mouse can hover, so touch screens never get stuck hover states. */
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+
+@layer base {
+  a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  img { user-select: none; }
+}
+
+/* Touch feedback replaces hover on phones and tablets */
+@media (hover: none) {
+  .btn:active::after { transform: translateY(0); }
+  .press:active { transform: scale(0.98); }
+}
+
+.press { transition: transform 0.2s ease; }
+
+/* Card that lifts toward the pointer */
+.lift { transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), border-color 0.3s, background-color 0.3s, color 0.3s; }
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -32px rgb(2 38 54 / 0.45); }
+}
+
+/* Shine sweep across a surface on hover */
+.shine { position: relative; overflow: hidden; }
+.shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.18) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .shine:hover::before { transform: translateX(120%); }
+}
