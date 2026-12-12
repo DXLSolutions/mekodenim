@@ -105,26 +105,17 @@ export function Hero() {
   );
 }
 
-/** One thread: drawn in from the edge, interlaced into a weave, then out as a running stitch. */
+/** One continuous thread: it drifts in, runs back and forth like a weft through the weave, and leaves to a stitch point. */
+const THREAD = [
+  "M -10 520 C 60 470, 110 560, 170 470 S 225 350, 240 340",
+  "H 360 C 374 340, 374 360, 360 360",
+  "H 240 C 226 360, 226 380, 240 380",
+  "H 360 C 374 380, 374 400, 360 400",
+  "H 240 C 226 400, 226 420, 240 420",
+  "H 360 C 420 420, 450 300, 500 270 S 545 245, 560 236",
+].join(" ");
+
 function ThreadJourney({ play, reduce }: { play: boolean; reduce: boolean }) {
-  const draw = (delay: number, duration: number) =>
-    reduce
-      ? { initial: false as const, animate: { pathLength: 1, opacity: 1 } }
-      : {
-          initial: { pathLength: 0, opacity: 0 },
-          animate: play ? { pathLength: 1, opacity: 1 } : undefined,
-          transition: {
-            pathLength: { duration, delay, ease: "easeInOut" as const },
-            opacity: { duration: 0.2, delay },
-          },
-        };
-
-  // The weave sits in a 120-unit square; warp runs down, weft across, alternating over and under.
-  const ox = 240;
-  const oy = 330;
-  const cells = [0, 1, 2, 3, 4, 5];
-  const step = 20;
-
   return (
     <svg
       viewBox="0 0 600 750"
@@ -132,89 +123,28 @@ function ThreadJourney({ play, reduce }: { play: boolean; reduce: boolean }) {
       className="pointer-events-none absolute inset-0 h-full w-full"
       aria-hidden="true"
     >
-      {/* 1. Fibre: a single loose thread drifting in */}
       <motion.path
-        d="M -10 520 C 60 470, 110 560, 170 470 S 220 380, 240 340"
+        d={THREAD}
         fill="none"
-        stroke="var(--color-chambray)"
-        strokeWidth="2.5"
+        stroke="white"
+        strokeWidth="3"
         strokeLinecap="round"
-        {...draw(0.6, 1.4)}
+        strokeLinejoin="round"
+        initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+        animate={play || reduce ? { pathLength: 1, opacity: 1 } : undefined}
+        transition={{
+          pathLength: { duration: 4.2, delay: 0.6, ease: [0.45, 0, 0.2, 1] },
+          opacity: { duration: 0.2, delay: 0.6 },
+        }}
       />
-
-      {/* 2. Weave: weft picks run across; each warp end shows over every other pick */}
-      <g>
-        {cells.map((i) => (
-          <motion.line
-            key={`warp-${i}`}
-            x1={ox + 10 + i * step}
-            y1={oy}
-            x2={ox + 10 + i * step}
-            y2={oy + 120}
-            stroke="var(--color-chambray)"
-            strokeWidth="6"
-            {...draw(1.9 + i * 0.06, 0.5)}
-          />
-        ))}
-        {cells.map((j) => (
-          <motion.line
-            key={`weft-${j}`}
-            x1={ox}
-            y1={oy + 10 + j * step}
-            x2={ox + 120}
-            y2={oy + 10 + j * step}
-            stroke="white"
-            strokeWidth="6"
-            {...draw(2.4 + j * 0.08, 0.45)}
-          />
-        ))}
-        {cells.flatMap((i) =>
-          cells
-            .filter((j) => (i + j) % 2 === 0)
-            .map((j) => (
-              <motion.rect
-                key={`over-${i}-${j}`}
-                x={ox + 7 + i * step}
-                y={oy + 3 + j * step}
-                width="6"
-                height="14"
-                fill="var(--color-chambray)"
-                initial={reduce ? false : { opacity: 0 }}
-                animate={play ? { opacity: 1 } : undefined}
-                transition={{ duration: 0.3, delay: 2.95 + (i + j) * 0.02 }}
-              />
-            )),
-        )}
-      </g>
-
-      {/* 3. Garment: the thread leaves the cloth as a running stitch */}
-      <motion.g
-        initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-        animate={play ? { clipPath: "inset(0 0% 0 0)" } : undefined}
-        transition={{ duration: 1.3, delay: 3.1, ease: "easeInOut" }}
-      >
-        <path
-          d="M 360 390 C 420 390, 450 300, 520 260 S 600 200, 620 190"
-          fill="none"
-          stroke="white"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeDasharray="10 9"
-        />
-      </motion.g>
       <motion.circle
-        cx="360"
-        cy="390"
-        r="4"
+        cx="560"
+        cy="236"
+        r="5"
         fill="var(--color-selvedge)"
         initial={reduce ? false : { scale: 0 }}
         animate={play ? { scale: 1 } : undefined}
-        transition={{
-          delay: 3.05,
-          type: "spring",
-          stiffness: 400,
-          damping: 18,
-        }}
+        transition={{ delay: 4.7, type: "spring", stiffness: 400, damping: 16 }}
       />
     </svg>
   );

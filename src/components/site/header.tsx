@@ -44,14 +44,21 @@ export function Header() {
     return () => lockScroll(false);
   }, [mobile]);
 
-  const clear = DARK_TOP(pathname) && !scrolled && !mega && !mobile;
+  const resting = !scrolled && !mega && !mobile;
+  const clear = DARK_TOP(pathname) && resting;
+  // On light-topped pages (home) the bar sits on the page itself until you scroll: no panel, no shadow.
+  const flat = !DARK_TOP(pathname) && resting;
 
   return (
     <>
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-500",
-          clear ? "bg-transparent text-white" : "glass text-ink",
+          clear
+            ? "bg-transparent text-white"
+            : flat
+              ? "bg-transparent text-ink"
+              : "glass text-ink",
         )}
         onMouseLeave={() => {
           setMega(false);
@@ -93,10 +100,12 @@ export function Header() {
         >
           <Link
             href="/"
-            className="flex items-center gap-3"
+            className="group flex items-center gap-3 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-selvedge focus-visible:ring-offset-4"
             title="Meko Denim Mills home"
           >
-            <span className="text-2xl font-medium tracking-[0.14em]">MDM</span>
+            <span className="text-2xl font-medium tracking-[0.14em] transition-[letter-spacing] duration-500 group-hover:tracking-[0.2em] motion-reduce:transition-none">
+              MDM
+            </span>
             <span className="hidden border-l border-current/30 pl-3 text-[0.7rem] leading-tight opacity-80 sm:block">
               Meko Denim
               <br />
@@ -104,7 +113,11 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center lg:flex" aria-label="Main">
+          <nav
+            className="hidden items-center lg:flex"
+            aria-label="Main"
+            onMouseLeave={() => setHover(null)}
+          >
             {NAV.map((item) => {
               const active =
                 pathname === item.href || pathname.startsWith(item.href + "/");
@@ -118,14 +131,14 @@ export function Header() {
                   }}
                   onFocus={() => setMega(item.href === "/catalog")}
                   aria-current={active ? "page" : undefined}
-                  className="relative px-3.5 py-2 text-[0.95rem] font-medium"
+                  className="relative rounded-full px-3.5 py-2 text-[0.95rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-selvedge"
                 >
                   {hover === item.href && (
                     <motion.span
                       layoutId="nav-pill"
                       className={cn(
                         "absolute inset-0 rounded-full",
-                        clear ? "bg-white/15" : "bg-mist",
+                        clear ? "bg-white/15" : flat ? "bg-white" : "bg-mist",
                       )}
                       transition={{
                         type: "spring",
@@ -151,10 +164,12 @@ export function Header() {
               type="button"
               onClick={() => setOpen(true)}
               className={cn(
-                "relative flex h-11 items-center gap-2 rounded-full px-4 text-[0.95rem] font-medium transition-colors",
+                "relative flex h-11 items-center gap-2 rounded-full px-4 text-[0.95rem] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-selvedge",
                 clear
                   ? "bg-white/15 hover:bg-white/25"
-                  : "bg-mist hover:bg-chambray/50",
+                  : flat
+                    ? "bg-white hover:bg-mist"
+                    : "bg-mist hover:bg-chambray/50",
               )}
               aria-label={`Open request list, ${count} items`}
             >
@@ -182,8 +197,8 @@ export function Header() {
               aria-expanded={mobile}
               aria-label={mobile ? "Close menu" : "Open menu"}
               className={cn(
-                "flex h-11 w-11 items-center justify-center rounded-full lg:hidden",
-                clear ? "bg-white/15" : "bg-mist",
+                "flex h-11 w-11 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-selvedge lg:hidden",
+                clear ? "bg-white/15" : flat ? "bg-white" : "bg-mist",
               )}
             >
               {mobile ? (
