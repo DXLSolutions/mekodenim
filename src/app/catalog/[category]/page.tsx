@@ -61,8 +61,8 @@ export default async function CategoryPage({ params }: PageProps<"/catalog/[cate
           </Reveal>
           <ul className="grid gap-4 sm:grid-cols-2">
             {category.pending.map((item, i) => (
-              <Reveal as="li" key={item} delay={i * 0.06} className="flex items-center gap-4 rounded-[24px] bg-white p-6">
-                <CircleDashed className="h-6 w-6 shrink-0 text-indigo" aria-hidden="true" />
+              <Reveal as="li" key={item} delay={i * 0.06} className="lift group flex items-center gap-4 rounded-[24px] bg-white p-6">
+                <CircleDashed className="icon-spin h-6 w-6 shrink-0 text-indigo" aria-hidden="true" />
                 <span className="text-lg font-medium">{item}</span>
               </Reveal>
             ))}

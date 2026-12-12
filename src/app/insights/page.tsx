@@ -41,8 +41,8 @@ export default function InsightsPage() {
               <p className="mt-5 max-w-[60ch] text-lg text-white/80">
                 {lead.excerpt}
               </p>
-              <span className="mt-8 inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:rotate-45">
-                <ArrowUpRight className="h-6 w-6" aria-hidden="true" />
+              <span className="mt-8 inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:scale-110">
+                <span className="arrow-swap h-6 w-6"><ArrowUpRight className="h-6 w-6" aria-hidden="true" /><ArrowUpRight className="h-6 w-6" aria-hidden="true" /></span>
               </span>
             </Link>
           </Reveal>
@@ -60,7 +60,12 @@ export default function InsightsPage() {
                     {post.title}
                   </h3>
                   <p className="mt-3 flex-1 text-slate">{post.excerpt}</p>
-                  <p className="mt-6 text-sm text-slate">{post.date}</p>
+                  <div className="mt-6 flex items-center justify-between">
+                    <p className="text-sm text-slate">{post.date}</p>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mist text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-white">
+                      <span className="arrow-swap h-4 w-4"><ArrowUpRight className="h-4 w-4" aria-hidden="true" /><ArrowUpRight className="h-4 w-4" aria-hidden="true" /></span>
+                    </span>
+                  </div>
                 </Link>
               </Reveal>
             ))}

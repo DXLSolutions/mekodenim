@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, FileCheck2, Layers, PackageCheck, Ruler } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileCheck2, Layers, PackageCheck, Ruler } from "lucide-react";
 import { Hero } from "@/components/home/hero";
 import { Pathways } from "@/components/home/pathways";
 import { ProcessScroll } from "@/components/home/process-scroll";
@@ -87,7 +87,7 @@ export default function HomePage() {
           <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
             {REASONS.map((r, i) => (
               <Reveal key={r.title} delay={i * 0.08} className="group">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-mist text-ink transition-all duration-500 group-hover:-rotate-6 group-hover:bg-ink group-hover:text-white">
+                <span className="icon-pop icon-pop-ink flex h-14 w-14 items-center justify-center rounded-2xl bg-mist text-ink">
                   <r.icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-xl font-medium tracking-tight">{r.title}</h3>
@@ -138,6 +138,9 @@ export default function HomePage() {
                   <p className="text-sm font-medium text-indigo group-hover:text-chambray">{post.category} · {post.readingTime}</p>
                   <h3 className="mt-4 flex-1 text-2xl font-normal leading-snug tracking-tight">{post.title}</h3>
                   <p className="mt-4 text-slate group-hover:text-white/80">{post.excerpt}</p>
+                  <span className="mt-6 flex h-10 w-10 items-center justify-center rounded-full bg-mist text-ink transition-colors duration-300 group-hover:bg-white">
+                    <span className="arrow-swap h-4 w-4"><ArrowUpRight className="h-4 w-4" aria-hidden="true" /><ArrowUpRight className="h-4 w-4" aria-hidden="true" /></span>
+                  </span>
                 </Link>
               </Reveal>
             ))}

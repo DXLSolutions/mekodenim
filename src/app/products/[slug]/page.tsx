@@ -57,7 +57,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               <h2 className="text-2xl font-normal tracking-tight">Specification</h2>
               <dl className="mt-5 overflow-hidden rounded-[24px] border border-line">
                 {product.specs.map((s, i) => (
-                  <div key={s.label} className={`grid grid-cols-[150px_1fr] gap-4 px-6 py-4 sm:grid-cols-[200px_1fr] ${i % 2 ? "bg-white" : "bg-cotton/60"}`}>
+                  <div key={s.label} className={`row-hover grid grid-cols-[150px_1fr] gap-4 px-6 py-4 sm:grid-cols-[200px_1fr] ${i % 2 ? "bg-white" : "bg-cotton/60"}`}>
                     <dt className="text-slate">{s.label}</dt>
                     <dd className="font-medium tabular-nums">{s.value}</dd>
                   </div>

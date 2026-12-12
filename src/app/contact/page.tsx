@@ -25,7 +25,7 @@ export default function ContactPage() {
             {CHANNELS.map((c, i) => {
               const inner = (
                 <>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-white">
+                  <span className="icon-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-white">
                     <c.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span>
@@ -37,7 +37,7 @@ export default function ContactPage() {
               return (
                 <Reveal key={c.label} delay={i * 0.06}>
                   {c.href ? (
-                    <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="flex items-center gap-4 rounded-[24px] bg-white p-5 lift">
+                    <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="lift group flex items-center gap-4 rounded-[24px] bg-white p-5">
                       {inner}
                     </a>
                   ) : (
@@ -46,9 +46,9 @@ export default function ContactPage() {
                 </Reveal>
               );
             })}
-            <Reveal delay={0.3} className="overflow-hidden rounded-[24px] bg-white">
+            <Reveal delay={0.3} className="group overflow-hidden rounded-[24px] bg-white">
               <div className="flex items-start gap-4 p-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-selvedge text-white">
+                <span className="icon-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-selvedge text-white">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span>

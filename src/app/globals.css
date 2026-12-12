@@ -405,3 +405,66 @@
     transform: translateX(120%);
   }
 }
+
+/* ── Hover system ─────────────────────────────────────────────────────────
+   All hover effects are gated to real mouse pointers (hover-fine) so touch
+   screens never keep a stuck hover state. Motion uses one easing curve. */
+
+/* Icon tile that tilts and pops when its parent .group is hovered */
+.icon-pop { transition: transform 0.55s var(--ease-out-expo), background-color 0.35s, color 0.35s; }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .icon-pop { transform: rotate(-8deg) scale(1.1); }
+  .group:hover .icon-pop-ink { background: var(--color-ink); color: #fff; }
+  .group:hover .icon-spin { transform: rotate(180deg); }
+}
+.icon-spin { transition: transform 0.9s var(--ease-out-expo); }
+
+/* Arrow that slides diagonally out and back in on hover */
+.arrow-swap { position: relative; display: inline-flex; overflow: hidden; }
+.arrow-swap > svg { transition: transform 0.45s var(--ease-out-expo); }
+.arrow-swap > svg + svg { position: absolute; inset: 0; transform: translate(-110%, 110%); }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .arrow-swap > svg:first-child { transform: translate(110%, -110%); }
+  .group:hover .arrow-swap > svg + svg { transform: translate(0, 0); }
+}
+
+/* Breadcrumb links: soft pill and underline; the next chevron nudges forward */
+.crumb {
+  position: relative;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  margin: -0.25rem -0.1rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.crumb-sep { transition: transform 0.4s var(--ease-out-expo), opacity 0.3s; }
+@media (hover: hover) and (pointer: fine) {
+  .crumb:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+  li:hover + li .crumb-sep, li:has(.crumb:hover) + li .crumb-sep { transform: translateX(3px); opacity: 1; }
+}
+
+/* Footer / list links: a short selvedge tick slides in before the text */
+.tick-link { display: inline-flex; align-items: center; gap: 0; transition: gap 0.4s var(--ease-out-expo), color 0.3s; }
+.tick-link::before {
+  content: "";
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-selvedge);
+  transition: width 0.4s var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tick-link:hover { gap: 0.55rem; color: #fff; }
+  .tick-link:hover::before { width: 14px; }
+}
+
+/* Table rows that highlight under the pointer */
+.row-hover { transition: background-color 0.25s, padding-left 0.35s var(--ease-out-expo); }
+@media (hover: hover) and (pointer: fine) {
+  .row-hover:hover { background: var(--color-mist); padding-left: 1.85rem; }
+}
+
+/* Image that zooms slowly inside its frame on group hover */
+.zoom-img { transition: transform 1.2s var(--ease-out-expo); }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .zoom-img { transform: scale(1.05); }
+}

@@ -22,7 +22,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-chambray">
             {CATEGORIES.map((c) => (
               <li key={c.slug}>
-                <Link className="link-u hover:text-white" href={`/catalog/${c.slug}`}>
+                <Link className="tick-link" href={`/catalog/${c.slug}`}>
                   {c.name}
                 </Link>
               </li>
@@ -34,7 +34,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-chambray">
             {NAV.filter((n) => n.href !== "/catalog").map((n) => (
               <li key={n.href}>
-                <Link className="link-u hover:text-white" href={n.href}>
+                <Link className="tick-link" href={n.href}>
                   {n.label}
                 </Link>
               </li>
@@ -46,10 +46,10 @@ export function Footer() {
           <address className="mt-4 space-y-2.5 not-italic text-chambray">
             <p>{COMPANY.address}</p>
             <p>
-              <a className="link-u hover:text-white" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              <a className="tick-link" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </p>
             <p>
-              <a className="link-u hover:text-white" href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+              <a className="tick-link" href={COMPANY.phoneHref}>{COMPANY.phone}</a>
             </p>
             <p>{COMPANY.hours}</p>
           </address>

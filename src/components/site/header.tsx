@@ -173,7 +173,7 @@ export function Header() {
                             <p className="font-medium">{c.name}</p>
                             <p className="text-sm text-slate">{c.short}</p>
                           </div>
-                          <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                          <span className="arrow-swap h-5 w-5"><ArrowUpRight className="h-5 w-5" aria-hidden="true" /><ArrowUpRight className="h-5 w-5" aria-hidden="true" /></span>
                         </div>
                       </Link>
                     </motion.div>

@@ -23,9 +23,9 @@ export default function CertificationsPage() {
         <div className="shell grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {CERTIFICATES.map((c, i) => (
             <Reveal key={c.name} delay={(i % 3) * 0.08}>
-              <article className="flex h-full flex-col rounded-[28px] border border-line p-8 lift">
+              <article className="lift group flex h-full flex-col rounded-[28px] border border-line p-8">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-white">
+                  <span className="icon-pop flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-white">
                     <BadgeCheck className="h-7 w-7" aria-hidden="true" />
                   </span>
                   <span className="rounded-full bg-mist px-3 py-1 text-sm text-slate">Demo record</span>

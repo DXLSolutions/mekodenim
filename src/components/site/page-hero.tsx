@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Home } from "lucide-react";
 import { useIntro } from "./intro";
 import { WordRise } from "@/components/motion/reveal";
 
@@ -48,19 +48,32 @@ export function PageHero({
 
       <div className="shell relative pb-16 pt-40 sm:pb-20 sm:pt-44 lg:pb-24 lg:pt-52">
         {crumbs && (
-          <motion.nav aria-label="Breadcrumb" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : undefined} transition={{ duration: 0.6 }} className="mb-8">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-chambray">
-              <li>
-                <Link href="/" className="link-u hover:text-white">Home</Link>
-              </li>
-              {crumbs.map((c) => (
-                <li key={c.label} className="flex items-center gap-1.5">
-                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  {c.href ? <Link href={c.href} className="link-u hover:text-white">{c.label}</Link> : <span className="text-white" aria-current="page">{c.label}</span>}
-                </li>
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-chambray">
+              <motion.li initial={{ opacity: 0, x: -8 }} animate={ready ? { opacity: 1, x: 0 } : undefined} transition={{ duration: 0.5 }}>
+                <Link href="/" className="crumb inline-flex items-center gap-1.5">
+                  <Home className="h-3.5 w-3.5" aria-hidden="true" />
+                  Home
+                </Link>
+              </motion.li>
+              {crumbs.map((c, i) => (
+                <motion.li
+                  key={c.label}
+                  className="flex items-center gap-2"
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={ready ? { opacity: 1, x: 0 } : undefined}
+                  transition={{ duration: 0.5, delay: 0.08 * (i + 1) }}
+                >
+                  <ChevronRight className="crumb-sep h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                  {c.href ? (
+                    <Link href={c.href} className="crumb">{c.label}</Link>
+                  ) : (
+                    <span className="max-w-[24ch] truncate rounded-full bg-white/12 px-3 py-1 text-white" aria-current="page">{c.label}</span>
+                  )}
+                </motion.li>
               ))}
             </ol>
-          </motion.nav>
+          </nav>
         )}
 
         <motion.p className="kicker kicker-light" initial={{ opacity: 0, x: -16 }} animate={ready ? { opacity: 1, x: 0 } : undefined} transition={{ duration: 0.7, ease }}>

@@ -26,8 +26,8 @@ export default function InquiryPage() {
               <h2 className="text-2xl font-normal">What happens next</h2>
               <ol className="mt-6 space-y-6">
                 {NEXT.map((n, i) => (
-                  <li key={n.title} className="flex gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-chambray">{i + 1}</span>
+                  <li key={n.title} className="group flex gap-4">
+                    <span className="icon-pop flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-chambray group-hover:bg-selvedge group-hover:text-white">{i + 1}</span>
                     <div>
                       <p className="font-medium">{n.title}</p>
                       <p className="mt-1 text-white/75">{n.text}</p>
