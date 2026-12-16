@@ -1,0 +1,135 @@
+{
+ "framework": null,
+ "installCommand": "echo static",
+ "buildCommand": "echo static",
+ "outputDirectory": ".",
+ "rewrites": [
+  {
+   "source": "/",
+   "destination": "/home.html"
+  },
+  {
+   "source": "/:sec(catalog|products|insights)/:dir(next|img)/:path*",
+   "destination": "/:dir/:path*"
+  },
+  {
+   "source": "/:sec(catalog|products|insights)/:f(dxl\\.css|dxl\\.js|icon\\.png)",
+   "destination": "/:f"
+  },
+  {
+   "source": "/about",
+   "destination": "/about.html"
+  },
+  {
+   "source": "/admin",
+   "destination": "/admin.html"
+  },
+  {
+   "source": "/capabilities",
+   "destination": "/capabilities.html"
+  },
+  {
+   "source": "/catalog",
+   "destination": "/catalog.html"
+  },
+  {
+   "source": "/catalog/denim-fabric",
+   "destination": "/catalog-denim-fabric.html"
+  },
+  {
+   "source": "/catalog/denim-garments",
+   "destination": "/catalog-denim-garments.html"
+  },
+  {
+   "source": "/catalog/knitwear",
+   "destination": "/catalog-knitwear.html"
+  },
+  {
+   "source": "/certifications",
+   "destination": "/certifications.html"
+  },
+  {
+   "source": "/contact",
+   "destination": "/contact.html"
+  },
+  {
+   "source": "/inquiry",
+   "destination": "/inquiry.html"
+  },
+  {
+   "source": "/insights",
+   "destination": "/insights.html"
+  },
+  {
+   "source": "/insights/before-a-first-denim-sample",
+   "destination": "/insights-before-a-first-denim-sample.html"
+  },
+  {
+   "source": "/insights/certificate-pack-due-diligence",
+   "destination": "/insights-certificate-pack-due-diligence.html"
+  },
+  {
+   "source": "/insights/knitwear-gauge-decisions",
+   "destination": "/insights-knitwear-gauge-decisions.html"
+  },
+  {
+   "source": "/insights/reading-a-denim-specification",
+   "destination": "/insights-reading-a-denim-specification.html"
+  },
+  {
+   "source": "/insights/wash-programme-development-cost",
+   "destination": "/insights-wash-programme-development-cost.html"
+  },
+  {
+   "source": "/products/black-stretch-denim",
+   "destination": "/products-black-stretch-denim.html"
+  },
+  {
+   "source": "/products/brushed-fleece-hoodie",
+   "destination": "/products-brushed-fleece-hoodie.html"
+  },
+  {
+   "source": "/products/classic-denim-jacket",
+   "destination": "/products-classic-denim-jacket.html"
+  },
+  {
+   "source": "/products/cotton-jersey-crew",
+   "destination": "/products-cotton-jersey-crew.html"
+  },
+  {
+   "source": "/products/deep-indigo-rigid-denim",
+   "destination": "/products-deep-indigo-rigid-denim.html"
+  },
+  {
+   "source": "/products/relaxed-tapered-jean",
+   "destination": "/products-relaxed-tapered-jean.html"
+  },
+  {
+   "source": "/products/rib-knit-sweater",
+   "destination": "/products-rib-knit-sweater.html"
+  },
+  {
+   "source": "/products/selvedge-denim-14oz",
+   "destination": "/products-selvedge-denim-14oz.html"
+  },
+  {
+   "source": "/products/straight-leg-five-pocket-jean",
+   "destination": "/products-straight-leg-five-pocket-jean.html"
+  },
+  {
+   "source": "/sustainability",
+   "destination": "/sustainability.html"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  }
+ ]
+}
